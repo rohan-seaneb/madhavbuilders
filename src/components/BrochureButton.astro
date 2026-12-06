@@ -10,5 +10,5 @@ const fileName = p.brochure.href.split('/').pop();
 
 <a href={url(p.brochure.href)} download={fileName} type="application/pdf" class:list={[`btn-${variant}`, cls]}>
   <Icon name="lucide:download" class="size-5" aria-hidden="true" />
-  <span>{short ? 'Brochure' : 'Download Brochure'} <span class="sr-only">— {p.brochure.label},</span> <span class="font-normal opacity-90">(PDF, {p.brochure.size})</span></span>
+  <span>{short ? 'Brochure' : 'Download Brochure'}<span class="sr-only"> — {p.brochure.label}</span></span>
 </a>

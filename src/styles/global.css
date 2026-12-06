@@ -167,3 +167,10 @@
 .on-dark .text-accent {
   color: var(--color-gold-300);
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -87,11 +87,42 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
   </section>
 
   <!-- IN-PAGE NAV -->
-  <nav aria-label="On this page" class="sticky top-0 z-30 mt-10 border-y border-ink/10 bg-white">
-    <ul class="snap-row container-x flex gap-1 overflow-x-auto py-2 text-[0.95rem] font-semibold whitespace-nowrap">
-      {sections.map((s) => <li><a href={`#${s.id}`} class="inline-flex min-h-11 items-center rounded-lg px-4 text-ink-soft hover:bg-sand hover:text-ink">{s.label}</a></li>)}
-    </ul>
+  <nav id="section-nav" aria-label="On this page" class="sticky top-0 z-30 mt-10 border-y border-ink/10 bg-white/95 shadow-sm backdrop-blur">
+    <div class="container-x flex items-center gap-4">
+      <!-- "You are here": project + current section (always visible, also on mobile) -->
+      <p class="flex min-w-0 shrink-0 items-center gap-2 py-2 text-sm lg:max-w-64" aria-hidden="true">
+        <span class="hidden truncate font-display text-lg text-ink lg:inline">{p.name}</span>
+        <span class="hidden text-ink/30 lg:inline">/</span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 font-semibold text-white">
+          <span data-step-num>1</span><span class="text-white/70">/ {sections.length}</span>
+        </span>
+      </p>
+      <ul data-tabs class="no-scrollbar -mr-5 flex min-w-0 flex-1 gap-1 overflow-x-auto scroll-smooth py-2 pr-5 text-[0.95rem] font-semibold whitespace-nowrap lg:mr-0 lg:pr-0">
+        {
+          sections.map((s, i) => (
+            <li>
+              <a href={`#${s.id}`} data-tab={s.id} aria-current={i === 0 ? 'location' : undefined} class="tab inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-ink-soft transition-colors hover:bg-sand hover:text-ink">
+                <span class="tab-dot size-1.5 rounded-full bg-current opacity-0 transition-opacity" aria-hidden="true" />
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <!-- reading progress through the project details -->
+    <div class="h-1 bg-ink/5" aria-hidden="true"><div data-progress class="bg-gold-gradient h-full w-0 origin-left"></div></div>
   </nav>
+  <style>
+    .tab[aria-current='location'] {
+      background: var(--color-ink);
+      color: #fff;
+    }
+    .tab[aria-current='location'] .tab-dot {
+      opacity: 1;
+      background: var(--color-gold-300);
+    }
+  </style>
 
   <!-- OVERVIEW -->
   <section id="overview" class="section" aria-labelledby="overview-title">
@@ -322,4 +353,45 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
   dlg?.querySelector('[data-close]')?.addEventListener('click', () => dlg.close());
   dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg?.addEventListener('close', () => opener?.focus());
+
+  // ---- Section nav: highlight where the visitor is, keep it in view on mobile, show progress ----
+  const nav = document.getElementById('section-nav');
+  const strip = nav?.querySelector<HTMLElement>('[data-tabs]');
+  const tabs = [...(nav?.querySelectorAll<HTMLAnchorElement>('[data-tab]') ?? [])];
+  const secs = tabs.map((t) => document.getElementById(t.dataset.tab!)).filter(Boolean) as HTMLElement[];
+  const stepNum = nav?.querySelector('[data-step-num]');
+  const bar = nav?.querySelector<HTMLElement>('[data-progress]');
+  let current = '';
+  const setActive = (id: string) => {
+    if (id === current || !strip) return;
+    current = id;
+    tabs.forEach((t, i) => {
+      const on = t.dataset.tab === id;
+      if (on) {
+        t.setAttribute('aria-current', 'location');
+        if (stepNum) stepNum.textContent = String(i + 1);
+        // scroll only the tab strip (not the page) so the active tab is centred on small screens
+        strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.offsetWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      } else t.removeAttribute('aria-current');
+    });
+  };
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    if (!nav || !secs.length) return;
+    const line = nav.getBoundingClientRect().bottom + window.innerHeight * 0.25;
+    let id = secs[0].id;
+    for (const s of secs) if (s.getBoundingClientRect().top <= line) id = s.id;
+    setActive(id);
+    if (bar) {
+      const start = secs[0].getBoundingClientRect().top + scrollY - nav.offsetHeight;
+      const last = secs[secs.length - 1];
+      const end = last.getBoundingClientRect().bottom + scrollY - window.innerHeight;
+      const pct = Math.min(1, Math.max(0, (scrollY - start) / Math.max(1, end - start)));
+      bar.style.width = `${pct * 100}%`;
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
 </script>
