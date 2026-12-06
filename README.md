@@ -41,13 +41,9 @@ There is no form: `src/components/ContactPanel.astro` offers a pre-filled **What
 
 Every push to `main` is built and deployed by `.github/workflows/deploy.yml` (Pages source: **GitHub Actions**).
 
-Live preview: **https://rohan-seaneb.github.io/madhavbuilders/** — marked `noindex` so it doesn't compete with the current live site in Google.
+Live at **https://www.madhavbuilders.com/** (custom domain in `public/CNAME`; DNS `www` → `rohan-seaneb.github.io`, HTTPS enforced).
 
-### Switching to www.madhavbuilders.com
-
-1. In the domain's DNS, add a `CNAME` record: `www` → `rohan-seaneb.github.io`.
-2. In `deploy.yml`, set `SITE: https://www.madhavbuilders.com`, `BASE: /` and delete the `PUBLIC_NOINDEX` line.
-3. Add `public/CNAME` containing `www.madhavbuilders.com`, push, then in **Settings → Pages** enter the custom domain and tick **Enforce HTTPS**.
+For a staging build under a sub-path, set the env vars `SITE=https://<user>.github.io`, `BASE=/<repo>/` and `PUBLIC_NOINDEX=true` (adds `noindex` to every page).
 
 ## Brochures
 

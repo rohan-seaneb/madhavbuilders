@@ -25,12 +25,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          # GitHub Pages project URL. When www.madhavbuilders.com points to GitHub Pages:
-          # set SITE to https://www.madhavbuilders.com, BASE to /, remove PUBLIC_NOINDEX and restore public/CNAME.
-          SITE: https://rohan-seaneb.github.io
-          BASE: /madhavbuilders/
-          PUBLIC_NOINDEX: "true"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
