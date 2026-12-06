@@ -1,0 +1,68 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../../layouts/Base.astro';
+import BrochureButton from '../../components/BrochureButton.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CTABand from '../../components/CTABand.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { PROJECTS } from '../../data/projects';
+import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
+import heroImg from '../../assets/images/upvan-garden.jpg';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }];
+const anand = PROJECTS.filter((p) => p.city === 'Anand');
+const vadodara = PROJECTS.filter((p) => p.city === 'Vadodara');
+// one card per unique brochure file (Villa & Arcade share one)
+const brochures = PROJECTS.filter((p, i, all) => all.findIndex((x) => x.brochure.href === p.brochure.href) === i);
+---
+
+<Base
+  title="Our Projects – Villas, Duplex, Plots & Shops in Anand and Flats in Vadodara"
+  description="Explore all Madhav Builders projects: Madhav Villa (3 & 4 BHK villas), Madhav Upvan (duplex & open plots), Madhav Arcade (shops) in Anand and Muktidham Apartments in Manjalpur, Vadodara."
+  image={heroImg}
+  schema={[breadcrumbSchema(crumbs), itemListSchema(PROJECTS.map((p) => ({ name: p.name, path: `/projects/${p.slug}/` })))]}
+>
+  <PageHero
+    title="Our <span class='text-accent'>Projects</span>"
+    eyebrow="Residential · Commercial · Plots"
+    intro="Gated villas, luxurious duplexes, value-for-money open plots, highway-facing shops and a boutique apartment tower — each built with the Madhav promise of quality."
+    image={heroImg}
+    imageAlt="Landscape garden at Madhav Upvan, Anand"
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container-x">
+      <SectionHeading as="h2" align="left" eyebrow="Anand · Vidyanagar–Vadtal Road" title="Projects in Anand" />
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {anand.map((p, i) => <ProjectCard project={p} priority={i === 0} headingLevel="h3" />)}
+      </div>
+
+      <div class="mt-20">
+        <SectionHeading align="left" eyebrow="Vadodara · Manjalpur" title="Projects in Vadodara" />
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {vadodara.map((p) => <ProjectCard project={p} headingLevel="h3" />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" aria-labelledby="brochures-title">
+    <div class="container-x">
+      <SectionHeading id="brochures-title" eyebrow="E-Brochures" title="Download project brochures" intro="Floor plans, site layouts, specifications and payment terms — free PDF downloads." />
+      <ul class="mt-12 grid gap-5 md:grid-cols-3">
+        {brochures.map((p) => (
+          <li class="card flex flex-col p-6">
+            <span class="grid size-12 place-items-center rounded-xl bg-gold-100 text-gold-900" aria-hidden="true"><Icon name="lucide:file-text" class="size-6" /></span>
+            <h3 class="mt-4 text-xl">{p.brochure.label.replace(' brochure', '')}</h3>
+            <p class="mt-1 text-[0.95rem] text-stone">{p.city} · PDF, {p.brochure.size}</p>
+            <BrochureButton project={p} variant="dark" class="mt-5 w-full" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CTABand />
+</Base>

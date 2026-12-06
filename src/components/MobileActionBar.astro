@@ -1,0 +1,22 @@
+---
+import { Icon } from 'astro-icon/components';
+import { SITE } from '../data/site';
+import { url } from '../lib/url';
+const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hello Madhav Builders, I would like to know more about your projects.')}`;
+---
+
+<!-- Mobile: quick actions bar -->
+<nav aria-label="Quick actions" class="fixed inset-x-0 bottom-0 z-40 border-t border-ink/15 bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+  <ul class="grid grid-cols-3 text-sm font-semibold">
+    <li><a href={`tel:${SITE.phone}`} class="flex min-h-14 flex-col items-center justify-center gap-0.5 text-ink"><Icon name="lucide:phone-call" class="size-5 text-gold-800" aria-hidden="true" />Call</a></li>
+    <li><a href={wa} target="_blank" rel="noopener" class="flex min-h-14 flex-col items-center justify-center gap-0.5 text-ink"><Icon name="simple-icons:whatsapp" class="size-5 text-wa" aria-hidden="true" />WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></li>
+    <li><a href={url('/contact/#enquiry')} class="bg-gold-gradient flex min-h-14 flex-col items-center justify-center gap-0.5 text-ink"><Icon name="lucide:calendar-check" class="size-5" aria-hidden="true" />Site Visit</a></li>
+  </ul>
+</nav>
+
+<!-- Desktop: floating WhatsApp -->
+<aside aria-label="Chat on WhatsApp">
+<a href={wa} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp (opens in a new tab)" class="bg-wa fixed right-6 bottom-6 z-40 hidden size-14 place-items-center rounded-full text-white shadow-soft transition hover:brightness-110 md:grid">
+  <Icon name="simple-icons:whatsapp" class="size-7" aria-hidden="true" />
+</a>
+</aside>

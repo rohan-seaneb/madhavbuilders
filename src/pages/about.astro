@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CTABand from '../components/CTABand.astro';
+import { SITE, VALUES } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+import { absUrl } from '../lib/url';
+import heroImg from '../assets/images/villa-entrance.jpg';
+import villaElev from '../assets/images/villa-3bhk-elevation.jpg';
+import upvanElev from '../assets/images/upvan-elevation.jpg';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'About Us', path: '/about/' }];
+const pillars = [
+  { icon: 'lucide:landmark', title: 'A Legacy of Quality and Commitment', text: `Founded by visionary entrepreneur ${SITE.founder}, Madhav Builders was built on the pillars of quality, integrity and customer satisfaction. Every project reflects meticulous planning and a refusal to compromise.` },
+  { icon: 'lucide:users-round', title: 'Beyond Bricks and Mortar', text: 'We build communities, not just houses — with landscaped gardens, children’s play areas, senior citizen sitting zones and round-the-clock security that bring neighbours together.' },
+  { icon: 'lucide:heart-handshake', title: 'From Foundations to Families', text: 'A home is the foundation of a lifetime of memories. We use superior materials and innovative design so that your family enjoys comfort and peace of mind for years.' },
+];
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Madhav Builders',
+  url: absUrl('/about/'),
+  about: { '@id': `${SITE.url}/#organization` },
+};
+---
+
+<Base
+  title="About Us – Madhav Builders, Trusted Builders in Anand Since a Decade"
+  description="Madhav Builders — founded by Deepen Patel — has spent over a decade building quality homes and lasting relationships in Anand & Vadodara, Gujarat."
+  image={heroImg}
+  schema={[breadcrumbSchema(crumbs), aboutSchema]}
+>
+  <PageHero
+    title="Building quality homes &amp; <span class='text-accent'>lasting relationships</span>"
+    eyebrow="About Us"
+    intro="We are craftsmen of dreams and architects of thriving communities — transforming the landscape of Anand for over a decade."
+    image={heroImg}
+    imageAlt="Madhav Villa entrance, Anand"
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <SectionHeading align="left" eyebrow="Who we are" title="Madhav Builders — inspired by Madhav, built on trust" />
+        <div class="prose-mb mt-6" data-reveal>
+          <p>Madhav Builders is a real estate developer and part of the {SITE.group}. Our name and our flute-and-peacock-feather emblem are inspired by Shri Krishna (Madhav) — a reminder of the harmony, beauty and devotion we bring to every home.</p>
+          <p>From the classical villas of <strong>Madhav Villa</strong> and the commercial frontage of <strong>Madhav Arcade</strong> on Vidyanagar–Vadtal Road, to the green township of <strong>Madhav Upvan</strong> and the boutique <strong>Muktidham Apartments</strong> tower in Manjalpur, Vadodara — every address is designed for comfort, convenience and modern living.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4" data-reveal>
+        <Image src={villaElev} alt="Madhav Villa 3 BHK villa elevation" widths={[400, 700]} sizes="(min-width:1024px) 25vw, 50vw" class="aspect-[3/4] w-full rounded-3xl object-cover shadow-soft" />
+        <Image src={upvanElev} alt="Madhav Upvan duplex elevation" widths={[400, 700]} sizes="(min-width:1024px) 25vw, 50vw" class="mt-10 aspect-[3/4] w-full rounded-3xl object-cover shadow-soft" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-x">
+      <SectionHeading eyebrow="Our Philosophy" title="What we stand for" />
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {pillars.map((p, i) => (
+          <article class="card p-8" data-reveal style={`transition-delay:${i * 100}ms`}>
+            <span class="bg-gold-gradient grid size-14 place-items-center rounded-2xl text-ink"><Icon name={p.icon} class="size-7" /></span>
+            <h3 class="mt-6 text-2xl">{p.title}</h3>
+            <p class="mt-3 leading-relaxed text-ink-soft">{p.text}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {VALUES.map((v) => (
+          <div class="flex items-start gap-3 rounded-2xl bg-cream p-5" data-reveal>
+            <Icon name={v.icon} class="size-6 shrink-0 text-gold-600" />
+            <div><h3 class="font-sans text-base font-bold">{v.title}</h3><p class="mt-1 text-sm text-stone">{v.text}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x">
+      <SectionHeading eyebrow="Leadership" title="The people behind Madhav" />
+      <div class="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2">
+        {SITE.team.map((t) => (
+          <article class="card flex items-center gap-5 p-6" data-reveal>
+            <span class="bg-gold-gradient grid size-16 shrink-0 place-items-center rounded-full font-display text-2xl font-bold text-ink">{t.name.split(' ').map((n) => n[0]).join('')}</span>
+            <div>
+              <h3 class="text-xl">{t.name}</h3>
+              <p class="text-sm text-stone">{t.role}, {SITE.name}</p>
+              <a href={`tel:${t.phone}`} class="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-800"><Icon name="lucide:phone" class="size-3.5" />{t.phoneDisplay}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Testimonials />
+  <CTABand title="Ready to make your dream a reality?" text="Schedule a personalised site visit and experience the Madhav difference first-hand." />
+</Base>

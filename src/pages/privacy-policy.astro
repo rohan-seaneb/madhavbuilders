@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy-policy/' }];
+---
+
+<Base title="Privacy Policy & Terms of Use" description="Privacy policy and terms of use for the Madhav Builders website." schema={[breadcrumbSchema(crumbs)]}>
+  <section class="container-x max-w-3xl py-14 sm:py-20">
+    <Breadcrumbs items={crumbs} dark={false} />
+    <h1 class="mt-6 text-4xl sm:text-5xl">Privacy Policy & Terms of Use</h1>
+    <div class="prose-mb mt-8">
+      <p>This website is operated by {SITE.name} ("we", "us"). By using this website you agree to the terms below.</p>
+      <h2>Information we collect</h2>
+      <p>We collect only the information you choose to share with us — such as your name, phone number, email address and message — when you call us, message us on WhatsApp or send an email. This website has no forms and does not collect or store personal data itself.</p>
+      <h2>How we use it</h2>
+      <ul>
+        <li>To respond to your enquiry and arrange site visits.</li>
+        <li>To share project details, pricing, availability and updates you ask for.</li>
+        <li>We do not sell or rent your personal information to third parties.</li>
+      </ul>
+      <h2>Cookies & third-party services</h2>
+      <p>This website may use cookies and embeds third-party services such as Google Maps and WhatsApp, which have their own privacy policies. You can choose to reject cookies through your browser settings.</p>
+      <h2>Links to other websites</h2>
+      <p>Links to external sites are provided for convenience only; we do not endorse and are not responsible for their content.</p>
+      <h2>Project information disclaimer</h2>
+      <p>All images are artistic impressions. Plans, specifications, amenities and other details are indicative, subject to change without notice and do not form part of any offer or contract. Please verify details, approvals and RERA registration before purchase.</p>
+      <h2>Contact</h2>
+      <p>Questions about this policy? Email <a class="font-semibold text-gold-800" href={`mailto:${SITE.email}`}>{SITE.email}</a> or call <a class="font-semibold text-gold-800" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>.</p>
+    </div>
+  </section>
+</Base>

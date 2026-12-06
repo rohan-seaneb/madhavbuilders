@@ -1,0 +1,14 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Project } from '../data/projects';
+import { url } from '../lib/url';
+
+interface Props { project: Project; variant?: 'gold' | 'dark' | 'ghost' | 'outline'; class?: string; short?: boolean }
+const { project: p, variant = 'gold', class: cls = '', short = false } = Astro.props;
+const fileName = p.brochure.href.split('/').pop();
+---
+
+<a href={url(p.brochure.href)} download={fileName} type="application/pdf" class:list={[`btn-${variant}`, cls]}>
+  <Icon name="lucide:download" class="size-5" aria-hidden="true" />
+  <span>{short ? 'Brochure' : 'Download Brochure'} <span class="sr-only">— {p.brochure.label},</span> <span class="font-normal opacity-90">(PDF, {p.brochure.size})</span></span>
+</a>

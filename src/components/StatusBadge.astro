@@ -1,0 +1,17 @@
+---
+import type { Status } from '../data/projects';
+interface Props { status: Status; class?: string }
+const { status, class: cls = '' } = Astro.props;
+// All combinations ≥ 4.5:1 contrast
+const tone: Record<Status, string> = {
+  'Booking Open': 'bg-emerald-800 text-white',
+  'Under Construction': 'bg-sky-800 text-white',
+  Completed: 'bg-gold-300 text-ink',
+  'Shops Available': 'bg-violet-800 text-white',
+};
+---
+
+<span class:list={['chip shadow-sm', tone[status], cls]}>
+  <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+  <span class="sr-only">Status: </span>{status}
+</span>

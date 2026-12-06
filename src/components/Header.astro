@@ -1,0 +1,216 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import logo from '../assets/brand/madhav-builders-logo.png';
+import { SITE } from '../data/site';
+import { PROJECTS } from '../data/projects';
+import { url } from '../lib/url';
+import StatusBadge from './StatusBadge.astro';
+
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const section = path === '/' ? 'home' : path.startsWith('/projects') || path.startsWith('/property-in') ? 'projects' : path.startsWith('/about') ? 'about' : path.startsWith('/contact') ? 'contact' : '';
+const logoH = 72;
+const logoW = Math.round((logoH * logo.width) / logo.height);
+
+const cities = [
+  { city: 'Anand', note: 'Vidyanagar–Vadtal Road, Jol', landing: '/property-in-anand/', items: PROJECTS.filter((p) => p.city === 'Anand') },
+  { city: 'Vadodara', note: 'Manjalpur', landing: '/property-in-vadodara/', items: PROJECTS.filter((p) => p.city === 'Vadodara') },
+];
+const explore = [
+  { label: 'All projects', href: '/projects/', icon: 'lucide:layout-grid' },
+  { label: 'Download brochures', href: '/projects/#brochures-title', icon: 'lucide:file-down' },
+  { label: 'Property in Anand', href: '/property-in-anand/', icon: 'lucide:map-pinned' },
+  { label: 'Property in Vadodara', href: '/property-in-vadodara/', icon: 'lucide:building-2' },
+];
+const simple = [
+  { key: 'about', label: 'About Us', href: '/about/' },
+  { key: 'contact', label: 'Contact', href: '/contact/' },
+];
+const linkCls = (active: boolean) =>
+  `relative inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-[0.95rem] font-medium whitespace-nowrap transition xl:px-4 ${
+    active ? 'font-semibold text-ink after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-gold-600' : 'text-ink-soft hover:bg-sand hover:text-ink'
+  }`;
+---
+
+<header id="site-header" class="relative z-50 border-b border-ink/10 bg-white">
+  <div class="container-x flex h-20 items-center justify-between gap-4 lg:h-24">
+    <a href={url('/')} class="-ml-1 shrink-0 rounded-lg p-1" aria-label={`${SITE.name} – Home`}>
+      <Image src={logo} alt="" width={logoW} height={logoH} densities={[1, 2]} class="h-14 w-auto sm:h-16 lg:h-[4.5rem]" loading="eager" fetchpriority="high" />
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        <li><a href={url('/')} class={linkCls(section === 'home')} aria-current={section === 'home' ? 'page' : undefined}>Home</a></li>
+        <li data-mega>
+          <button type="button" class={linkCls(section === 'projects')} aria-expanded="false" aria-controls="mega-projects" data-mega-trigger>
+            Projects
+            <Icon name="lucide:chevron-down" class="size-4 transition-transform" aria-hidden="true" data-chevron />
+          </button>
+        </li>
+        {simple.map((s) => <li><a href={url(s.href)} class={linkCls(section === s.key)} aria-current={section === s.key ? 'page' : undefined}>{s.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={`tel:${SITE.phone}`} class="hidden min-h-11 items-center gap-2 rounded-lg px-2 text-[0.95rem] font-semibold text-ink hover:bg-sand sm:inline-flex" aria-label={`Call ${SITE.phoneDisplay}`}>
+        <span class="grid size-9 place-items-center rounded-full bg-gold-100 text-gold-800"><Icon name="lucide:phone" class="size-4" aria-hidden="true" /></span>
+        <span class="hidden xl:inline">{SITE.phoneDisplay}</span>
+      </a>
+      <a href={url('/contact/')} class="btn-gold hidden !min-h-11 !px-5 !py-2 whitespace-nowrap md:inline-flex">Book a Site Visit</a>
+      <button id="menu-toggle" type="button" class="grid size-12 place-items-center rounded-xl border border-ink/25 bg-white lg:hidden" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="sr-only" data-label>Open menu</span>
+        <Icon name="lucide:menu" class="size-6" data-open aria-hidden="true" />
+        <Icon name="lucide:x" class="hidden size-6" data-close aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Desktop mega menu panel -->
+  <div id="mega-projects" class="absolute inset-x-0 top-full hidden border-y border-ink/10 bg-white shadow-xl lg:block" hidden>
+    <div class="container-x grid grid-cols-12 gap-8 py-8">
+      {
+        cities.map((c) => (
+          <section class:list={[c.city === 'Anand' ? 'col-span-7 xl:col-span-6' : 'col-span-5 xl:col-span-3']} aria-labelledby={`mega-${c.city}`}>
+            <div class="flex items-baseline justify-between gap-3 border-b border-ink/10 pb-3">
+              <h2 id={`mega-${c.city}`} class="text-xl">
+                {c.city}
+                <span class="ml-1 font-sans text-sm text-stone">· {c.note}</span>
+              </h2>
+            </div>
+            <ul class:list={['mt-4 grid gap-3', c.city === 'Anand' && 'grid-cols-2']}>
+              {c.items.map((p) => (
+                <li>
+                  <a href={url(`/projects/${p.slug}/`)} class="group flex gap-3 rounded-xl p-2 hover:bg-sand">
+                    <Image src={p.hero.src} alt="" width={112} height={84} class="h-[84px] w-28 shrink-0 rounded-lg object-cover" />
+                    <span class="min-w-0">
+                      <span class="block font-semibold text-ink group-hover:underline">{p.name}</span>
+                      <span class="block text-sm text-stone">{p.config}</span>
+                      <StatusBadge status={p.status} class="mt-1.5 !px-2 !py-0.5" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <div class="col-span-12 grid grid-cols-2 items-start gap-4 border-t border-ink/10 pt-6 xl:col-span-3 xl:flex xl:flex-col xl:border-0 xl:pt-0">
+        <nav aria-label="Explore projects">
+          <ul class="grid grid-cols-2 gap-1 xl:grid-cols-1">
+            {explore.map((e) => (
+              <li>
+                <a href={url(e.href)} class="flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium text-ink hover:bg-sand">
+                  <Icon name={e.icon} class="size-5 text-gold-800" aria-hidden="true" />{e.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="rounded-xl bg-ink p-5 text-white">
+          <p class="font-display text-lg">Plan a site visit</p>
+          <p class="mt-1 text-sm text-white/80">Open all days · 9:30 AM – 7 PM</p>
+          <a href={`tel:${SITE.phone}`} class="btn-gold mt-4 w-full !min-h-11"><Icon name="lucide:phone" class="size-4" aria-hidden="true" />{SITE.phoneDisplay}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="border-t border-ink/10 bg-white lg:hidden" hidden>
+    <nav aria-label="Main (mobile)" class="container-x py-4">
+      <ul class="grid gap-1">
+        <li><a href={url('/')} aria-current={section === 'home' ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-xl px-4 text-base font-semibold', section === 'home' ? 'bg-gold-100' : 'hover:bg-sand']}>Home</a></li>
+        <li>
+          <button type="button" class:list={['flex min-h-12 w-full items-center justify-between rounded-xl px-4 text-base font-semibold', section === 'projects' ? 'bg-gold-100' : 'hover:bg-sand']} aria-expanded="false" aria-controls="m-projects" data-acc>
+            Projects <Icon name="lucide:chevron-down" class="size-5 transition-transform" aria-hidden="true" data-chevron />
+          </button>
+          <div id="m-projects" class="px-2 pb-2" hidden>
+            {cities.map((c) => (
+              <div class="mt-3">
+                <p class="px-2 text-xs font-bold tracking-[0.14em] text-gold-800 uppercase">{c.city}</p>
+                <ul class="mt-1 grid gap-1">
+                  {c.items.map((p) => (
+                    <li>
+                      <a href={url(`/projects/${p.slug}/`)} class="flex min-h-12 items-center gap-3 rounded-xl p-2 hover:bg-sand" aria-current={path.startsWith(`/projects/${p.slug}`) ? 'page' : undefined}>
+                        <Image src={p.hero.src} alt="" width={64} height={48} class="h-12 w-16 shrink-0 rounded-lg object-cover" />
+                        <span><span class="block font-semibold">{p.name}</span><span class="text-sm text-stone">{p.config} · {p.status}</span></span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <ul class="mt-3 grid gap-1 border-t border-ink/10 pt-3">
+              {explore.map((e) => <li><a href={url(e.href)} class="flex min-h-11 items-center gap-3 rounded-xl px-2 font-medium hover:bg-sand"><Icon name={e.icon} class="size-5 text-gold-800" aria-hidden="true" />{e.label}</a></li>)}
+            </ul>
+          </div>
+        </li>
+        {simple.map((s) => <li><a href={url(s.href)} aria-current={section === s.key ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-xl px-4 text-base font-semibold', section === s.key ? 'bg-gold-100' : 'hover:bg-sand']}>{s.label}</a></li>)}
+      </ul>
+      <div class="mt-4 grid grid-cols-2 gap-3">
+        <a href={`tel:${SITE.phone}`} class="btn-outline"><Icon name="lucide:phone" class="size-4" aria-hidden="true" /> Call us</a>
+        <a href={url('/contact/')} class="btn-gold">Site Visit</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // ---- Mobile menu ----
+  const btn = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const setMobile = (open: boolean) => {
+    if (!btn || !menu) return;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.querySelector('[data-label]')!.textContent = open ? 'Close menu' : 'Open menu';
+    menu.hidden = !open;
+    btn.querySelector('[data-open]')?.classList.toggle('hidden', open);
+    btn.querySelector('[data-close]')?.classList.toggle('hidden', !open);
+  };
+  btn?.addEventListener('click', () => setMobile(btn.getAttribute('aria-expanded') !== 'true'));
+
+  // Accordions inside the mobile menu
+  document.querySelectorAll<HTMLButtonElement>('[data-acc]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !open;
+      b.querySelector('[data-chevron]')?.classList.toggle('rotate-180', open);
+    }),
+  );
+
+  // ---- Desktop mega menu (disclosure pattern: click/Enter/Space, hover, Escape, click-outside) ----
+  const trigger = document.querySelector<HTMLButtonElement>('[data-mega-trigger]');
+  const panel = document.getElementById('mega-projects');
+  const wrap = document.querySelector('[data-mega]');
+  let hoverTimer: number | undefined;
+  const setMega = (open: boolean) => {
+    if (!trigger || !panel) return;
+    trigger.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    trigger.querySelector('[data-chevron]')?.classList.toggle('rotate-180', open);
+  };
+  trigger?.addEventListener('click', () => setMega(trigger.getAttribute('aria-expanded') !== 'true'));
+  const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (hoverable) {
+    [wrap, panel].forEach((el) => {
+      el?.addEventListener('mouseenter', () => { clearTimeout(hoverTimer); setMega(true); });
+      el?.addEventListener('mouseleave', () => { hoverTimer = window.setTimeout(() => setMega(false), 250); });
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target as Node;
+    if (panel && trigger && !panel.contains(t) && !trigger.contains(t)) setMega(false);
+  });
+  // Close when keyboard focus leaves the trigger + panel
+  document.addEventListener('focusin', (e) => {
+    const t = e.target as Node;
+    if (panel && trigger && !panel.contains(t) && !trigger.contains(t)) setMega(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (trigger?.getAttribute('aria-expanded') === 'true') { setMega(false); trigger.focus(); }
+    if (btn?.getAttribute('aria-expanded') === 'true') { setMobile(false); btn.focus(); }
+  });
+</script>

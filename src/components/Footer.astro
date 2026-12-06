@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import logo from '../assets/brand/madhav-builders-logo.png';
+import { SITE } from '../data/site';
+import { PROJECTS } from '../data/projects';
+import { url } from '../lib/url';
+
+const year = new Date().getFullYear();
+const quick = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about/' },
+  { label: 'Our Projects', href: '/projects/' },
+  { label: 'Property in Anand', href: '/property-in-anand/' },
+  { label: 'Property in Vadodara', href: '/property-in-vadodara/' },
+  { label: 'Contact Us', href: '/contact/' },
+  { label: 'Privacy Policy', href: '/privacy-policy/' },
+];
+const social = [
+  { label: 'Facebook (opens in a new tab)', href: SITE.social.facebook, icon: 'simple-icons:facebook' },
+  { label: 'Instagram (opens in a new tab)', href: SITE.social.instagram, icon: 'simple-icons:instagram' },
+  { label: 'WhatsApp (opens in a new tab)', href: `https://wa.me/${SITE.whatsapp}`, icon: 'simple-icons:whatsapp' },
+  { label: 'Google Maps (opens in a new tab)', href: SITE.mapUrl, icon: 'lucide:map-pin' },
+];
+const logoH = 64;
+---
+
+<footer class="on-dark bg-ink text-white/80">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
+    <div class="lg:col-span-4">
+      <div class="inline-flex rounded-xl bg-white px-4 py-3">
+        <Image src={logo} alt={SITE.name} width={Math.round((logoH * logo.width) / logo.height)} height={logoH} densities={[1, 2]} class="h-16 w-auto" />
+      </div>
+      <p class="mt-6 max-w-sm text-[0.95rem] leading-relaxed">
+        Your trusted partner in crafting luxurious living experiences. For over a decade, we have delivered homes that are not just walls and a roof, but havens of comfort, convenience and modern living in Anand &amp; Vadodara.
+      </p>
+      <ul class="mt-6 flex gap-3" aria-label="Social and contact links">
+        {
+          social.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} class="grid size-11 place-items-center rounded-full border border-white/30 transition hover:border-gold-300 hover:bg-gold-300 hover:text-ink">
+                <Icon name={s.icon} class="size-5" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <nav aria-labelledby="footer-projects" class="lg:col-span-3">
+      <h2 id="footer-projects" class="font-sans text-sm font-bold tracking-[0.14em] text-gold-300 uppercase">Our Projects</h2>
+      <ul class="mt-5 space-y-2">
+        {
+          PROJECTS.map((p) => (
+            <li>
+              <a href={url(`/projects/${p.slug}/`)} class="group block rounded-lg py-1.5 hover:text-white">
+                <span class="block font-semibold text-white group-hover:underline">{p.name}</span>
+                <span class="text-sm text-white/75">{p.config} · {p.city}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="footer-links" class="lg:col-span-2">
+      <h2 id="footer-links" class="font-sans text-sm font-bold tracking-[0.14em] text-gold-300 uppercase">Useful Links</h2>
+      <ul class="mt-5 space-y-1 text-[0.95rem]">
+        {quick.map((q) => <li><a href={url(q.href)} class="inline-block py-1.5 hover:text-white hover:underline">{q.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="lg:col-span-3">
+      <h2 class="font-sans text-sm font-bold tracking-[0.14em] text-gold-300 uppercase">Connect With Us</h2>
+      <address class="mt-5 space-y-4 text-[0.95rem] not-italic">
+        <p class="flex gap-3"><Icon name="lucide:map-pin" class="mt-1 size-4 shrink-0 text-gold-300" aria-hidden="true" /><span>{SITE.address.street}, {SITE.address.locality} {SITE.address.postalCode}, {SITE.address.region}, India</span></p>
+        <p class="flex gap-3">
+          <Icon name="lucide:phone" class="mt-1 size-4 shrink-0 text-gold-300" aria-hidden="true" />
+          <span class="grid">
+            {SITE.team.map((t) => <a href={`tel:${t.phone}`} class="py-1 hover:text-white hover:underline">{t.phoneDisplay} <span class="text-white/75">({t.name.split(' ')[0]})</span></a>)}
+          </span>
+        </p>
+        <p class="flex gap-3"><Icon name="lucide:mail" class="mt-1 size-4 shrink-0 text-gold-300" aria-hidden="true" /><a href={`mailto:${SITE.email}`} class="hover:text-white hover:underline">{SITE.email}</a></p>
+        <p class="flex gap-3"><Icon name="lucide:clock" class="mt-1 size-4 shrink-0 text-gold-300" aria-hidden="true" /><span>{SITE.hoursDisplay}</span></p>
+      </address>
+    </div>
+  </div>
+
+  <div class="border-t border-white/15">
+    <div class="container-x flex flex-col gap-2 py-6 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {SITE.name}. All rights reserved.</p>
+      <p>Images are artistic impressions.</p>
+    </div>
+  </div>
+</footer>

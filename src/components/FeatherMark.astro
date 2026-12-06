@@ -1,0 +1,32 @@
+---
+// Decorative peacock-feather vector inspired by the Madhav logo (flute & feather of Shri Krishna).
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const id = `fg${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<svg class={cls} viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4dc98" />
+      <stop offset=".5" stop-color="#e0a526" />
+      <stop offset="1" stop-color="#c07d14" />
+    </linearGradient>
+  </defs>
+  <path d="M100 312 C 98 240, 92 170, 100 40" stroke={`url(#${id})`} stroke-width="3" stroke-linecap="round" />
+  <g stroke={`url(#${id})`} stroke-width="2.2" stroke-linecap="round" opacity=".9">
+    {Array.from({ length: 16 }).map((_, i) => {
+      const y = 250 - i * 13;
+      const w = 34 + Math.sin((i / 15) * Math.PI) * 46;
+      return (
+        <>
+          <path d={`M${99 - i * 0.2} ${y} q -${w * 0.5} -6 -${w} -${18 + i}`} />
+          <path d={`M${101 - i * 0.2} ${y} q ${w * 0.5} -6 ${w} -${18 + i}`} />
+        </>
+      );
+    })}
+  </g>
+  <ellipse cx="100" cy="70" rx="40" ry="48" stroke={`url(#${id})`} stroke-width="4" />
+  <ellipse cx="100" cy="74" rx="24" ry="30" fill={`url(#${id})`} opacity=".9" />
+  <path d="M100 92 c -14 -10 -16 -24 -6 -28 c 4 -2 6 0 6 3 c 0 -3 2 -5 6 -3 c 10 4 8 18 -6 28z" fill="#1c1a17" opacity=".85" />
+</svg>

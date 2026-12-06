@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props { title: string; intro?: string; eyebrow?: string; image: ImageMetadata; imageAlt: string; crumbs: { name: string; path: string }[] }
+const { title, intro, eyebrow, image, crumbs } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-ink">
+  <!-- Decorative background photo; the heading carries the meaning -->
+  <Image src={image} alt="" widths={[640, 1024, 1600, 2000]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-40" loading="eager" fetchpriority="high" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/40"></div>
+  <div class="container-x py-14 sm:py-20 lg:py-24">
+    <Breadcrumbs items={crumbs} />
+    {eyebrow && <p class="eyebrow mt-6 !text-gold-300">{eyebrow}</p>}
+    <h1 class="mt-3 max-w-3xl text-4xl leading-[1.1] text-white sm:text-5xl lg:text-[3.5rem]" set:html={title} />
+    {intro && <p class="mt-5 max-w-2xl text-lg text-white/85">{intro}</p>}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,62 @@
+---
+import { Icon } from 'astro-icon/components';
+import { SITE } from '../data/site';
+import { getProject } from '../data/projects';
+
+interface Props { project?: string; title?: string }
+const { project, title = 'Book a Free Site Visit' } = Astro.props;
+const p = project ? getProject(project) : undefined;
+const uid = `c${Math.random().toString(36).slice(2, 8)}`;
+
+const waText = p
+  ? `Hello ${SITE.name}, I am interested in ${p.name} (${p.config}). Please share price, availability and a site visit slot.`
+  : `Hello ${SITE.name}, I would like to know more about your projects and book a site visit.`;
+const waHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(waText)}`;
+
+// Project-specific numbers first (e.g. Muktidham sales desk), then the team — no duplicates
+const people = [
+  ...(p?.contact ?? []).map((c) => ({ name: c.label, phone: c.phone, display: c.display })),
+  ...SITE.team.map((t) => ({ name: t.name, phone: t.phone, display: t.phoneDisplay })),
+].filter((c, i, all) => all.findIndex((x) => x.phone === c.phone) === i);
+---
+
+<section class="card overflow-hidden" aria-labelledby={`${uid}-title`}>
+  <div class="p-6 sm:p-8">
+    <div class="flex items-center gap-3">
+      <span class="bg-gold-gradient grid size-12 shrink-0 place-items-center rounded-xl text-ink" aria-hidden="true"><Icon name="lucide:calendar-heart" class="size-6" /></span>
+      <div>
+        <h2 id={`${uid}-title`} class="text-2xl">{title}</h2>
+        <p class="text-[0.95rem] text-stone">Talk to us directly — no forms, quick answers.</p>
+      </div>
+    </div>
+
+    <a href={waHref} target="_blank" rel="noopener" class="btn-wa mt-6 w-full !min-h-14 text-lg">
+      <Icon name="simple-icons:whatsapp" class="size-6" aria-hidden="true" />
+      Chat on WhatsApp<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+    <p class="mt-2 text-center text-sm text-stone">Opens WhatsApp with a ready-to-send message{p ? ` about ${p.name}` : ''}.</p>
+  </div>
+
+  <div class="border-t border-ink/10 bg-cream p-6 sm:p-8">
+    <h3 class="font-sans text-sm font-bold tracking-[0.14em] text-gold-800 uppercase">Or call us</h3>
+    <ul class="mt-4 grid gap-3">
+      {
+        people.map((c) => (
+          <li>
+            <a href={`tel:${c.phone}`} class="group flex min-h-14 items-center gap-4 rounded-xl border border-ink/15 bg-white px-4 py-2 transition hover:border-ink/40 hover:shadow-sm">
+              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-white group-hover:bg-gold-400 group-hover:text-ink" aria-hidden="true">
+                <Icon name="lucide:phone" class="size-5" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-lg font-semibold text-ink">{c.display}</span>
+                <span class="block text-sm text-stone">{c.name}</span>
+              </span>
+              <Icon name="lucide:arrow-up-right" class="size-5 shrink-0 text-ink-soft" aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 flex items-center gap-2 text-sm text-stone"><Icon name="lucide:clock" class="size-4 shrink-0" aria-hidden="true" />{SITE.hoursDisplay}</p>
+  </div>
+</section>
