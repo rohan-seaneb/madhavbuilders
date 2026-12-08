@@ -60,7 +60,7 @@ const why = [
     <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/80 via-ink/30 to-transparent lg:block"></div>
 
     <div class="container-x flex min-h-[calc(100svh-5rem)] flex-col justify-end pt-24 pb-8 lg:min-h-[calc(100svh-6rem)] lg:pb-10">
-      <h1 class="max-w-4xl text-[2.6rem] leading-[1.05] text-white sm:text-6xl lg:text-7xl">
+      <h1 class="max-w-4xl text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">
         {villa.stats[0].value} villas handed over in Anand. <span class="text-accent">Madhav Upvan</span> is now booking.
       </h1>
       <p class="mt-6 max-w-2xl text-lg text-white/90">
@@ -77,7 +77,7 @@ const why = [
             <li>
               <a href={url(`/projects/${f.slug}/`)} class="group block rounded-lg text-white">
                 <span class="block font-display text-4xl text-gold-200 sm:text-5xl">{f.value}</span>
-                <span class="mt-1 block text-[0.95rem] leading-snug text-white/85 group-hover:text-white group-hover:underline">{f.label}</span>
+                <span class="mt-1 block text-sm leading-snug text-white/85 group-hover:text-white group-hover:underline">{f.label}</span>
               </a>
             </li>
           ))
@@ -101,7 +101,7 @@ const why = [
             VALUES.map((v) => (
               <div class="border-t border-ink/15 py-4">
                 <dt class="font-semibold text-ink">{v.title}</dt>
-                <dd class="mt-1 text-[0.95rem] leading-snug text-stone">{v.text}</dd>
+                <dd class="mt-1 text-sm leading-snug text-stone">{v.text}</dd>
               </div>
             ))
           }
@@ -151,7 +151,7 @@ const why = [
   </section>
 
   <!-- WHY CHOOSE -->
-  <section class="section relative isolate overflow-hidden bg-ink" aria-labelledby="why-title">
+  <section class="section relative isolate overflow-hidden bg-peacock-900" aria-labelledby="why-title">
     <Image src={upvanGarden} alt="" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-15" />
     <div class="container-x">
       <div class="grid gap-10 lg:grid-cols-12">
@@ -163,7 +163,7 @@ const why = [
             why.map((w) => (
               <div class="border-t border-white/20 py-5">
                 <dt class="flex items-center gap-3 font-display text-xl text-white"><Icon name={w.icon} class="size-6 shrink-0 text-gold-300" aria-hidden="true" />{w.title}</dt>
-                <dd class="mt-1 pl-9 text-[0.95rem] leading-relaxed text-white/80">{w.text}</dd>
+                <dd class="mt-1 pl-9 text-sm leading-relaxed text-white/80">{w.text}</dd>
               </div>
             ))
           }
@@ -178,24 +178,24 @@ const why = [
       <SectionHeading id="locations-title" title="Where we build" />
       <div class="mt-12 grid gap-6 lg:grid-cols-2">
         <a href={url('/property-in-anand/')} class="group card relative overflow-hidden p-8">
-          <Icon name="lucide:map-pinned" class="absolute -top-4 -right-4 size-40 text-gold-100" aria-hidden="true" />
+          <Icon name="lucide:map-pinned" class="absolute -top-4 -right-4 size-40 text-peacock-50" aria-hidden="true" />
           <p class="eyebrow relative">Anand 388315</p>
           <h3 class="relative mt-3 text-3xl">Vidyanagar–Vadtal Road, Jol</h3>
           <p class="relative mt-3 text-ink-soft">Madhav Villa, Madhav Arcade & Madhav Upvan — between Vallabh Vidyanagar’s education hub and the holy town of Vadtal.</p>
           <ul class="relative mt-5 flex flex-wrap gap-2 text-xs font-semibold">
             {['Jol Bus Stand', 'Vadtal Temple', 'Delhi Public School', 'SPEC College', 'V.V. Nagar'].map((t) => <li class="chip bg-sand">{t}</li>)}
           </ul>
-          <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-800">Property in Anand</span>
+          <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-peacock-800">Property in Anand</span>
         </a>
         <a href={url('/property-in-vadodara/')} class="group card relative overflow-hidden p-8">
-          <Icon name="lucide:building" class="absolute -top-4 -right-4 size-40 text-gold-100" aria-hidden="true" />
+          <Icon name="lucide:building" class="absolute -top-4 -right-4 size-40 text-peacock-50" aria-hidden="true" />
           <p class="eyebrow relative">Vadodara 390011</p>
           <h3 class="relative mt-3 text-3xl">Tulsidham Char Rasta, Manjalpur</h3>
           <p class="relative mt-3 text-ink-soft">Muktidham Apartments — a boutique single tower in one of South Vadodara’s most established neighbourhoods.</p>
           <ul class="relative mt-5 flex flex-wrap gap-2 text-xs font-semibold">
             {['EVA Mall', 'Sunshine Global Hospital', 'Bhavan’s School', 'Lalbaug', 'Vrajdham'].map((t) => <li class="chip bg-sand">{t}</li>)}
           </ul>
-          <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-800">Property in Vadodara</span>
+          <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-peacock-800">Property in Vadodara</span>
         </a>
       </div>
     </div>
@@ -209,13 +209,13 @@ const why = [
         {
           steps.map((s, i) => (
             <li class="relative text-center" style={`transition-delay:${i * 100}ms`}>
-              {i < steps.length - 1 && <span class="absolute top-8 left-[calc(50%+3rem)] hidden h-px w-[calc(100%-6rem)] border-t-2 border-dashed border-gold-300 lg:block" />}
-              <span class="relative mx-auto grid size-16 place-items-center rounded-full bg-ink text-gold-300 ring-8 ring-gold-50">
+              {i < steps.length - 1 && <span class="absolute top-8 left-[calc(50%+3rem)] hidden h-px w-[calc(100%-6rem)] border-t-2 border-dashed border-peacock-200 lg:block" />}
+              <span class="relative mx-auto grid size-16 place-items-center rounded-full bg-peacock-800 text-gold-200 ring-8 ring-peacock-50">
                 <Icon name={s.icon} class="size-7" aria-hidden="true" />
-                <span class="bg-gold-gradient absolute -top-1 -right-1 grid size-6 place-items-center rounded-full text-xs font-bold text-ink" aria-hidden="true">{i + 1}</span>
+                <span class="bg-gold-300 absolute -top-1 -right-1 grid size-6 place-items-center rounded-full text-xs font-bold text-ink" aria-hidden="true">{i + 1}</span>
               </span>
               <h3 class="mt-5 text-xl">{s.title}</h3>
-              <p class="mx-auto mt-2 max-w-60 text-[0.95rem] text-stone">{s.text}</p>
+              <p class="mx-auto mt-2 max-w-60 text-sm text-stone">{s.text}</p>
             </li>
           ))
         }

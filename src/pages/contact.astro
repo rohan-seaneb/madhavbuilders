@@ -44,10 +44,10 @@ const sites = [
       <div class="space-y-4 lg:col-span-5">
         {cards.map((c) => (
           <div class="card flex gap-4 p-6">
-            <span class="bg-gold-gradient grid size-12 shrink-0 place-items-center rounded-2xl text-ink"><Icon name={c.icon} class="size-6" /></span>
+            <span class="bg-peacock-50 grid size-12 shrink-0 place-items-center rounded-2xl text-peacock-800"><Icon name={c.icon} class="size-6" /></span>
             <div>
               <h2 class="font-sans text-lg font-bold">{c.title}</h2>
-              {c.lines.map((l, i) => (i === 0 && c.href ? <a href={c.href} class="block font-semibold text-gold-800 hover:underline">{l}</a> : <p class="text-sm text-ink-soft">{l}</p>))}
+              {c.lines.map((l, i) => (i === 0 && c.href ? <a href={c.href} class="block font-semibold text-peacock-800 hover:underline">{l}</a> : <p class="text-sm text-ink-soft">{l}</p>))}
             </div>
           </div>
         ))}
@@ -68,7 +68,7 @@ const sites = [
               <h2 class="text-xl">{s.name}</h2>
               <p class="mt-1 text-sm text-ink-soft">{s.address}</p>
             </div>
-            <a href={s.link} target="_blank" rel="noopener" class="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-white" aria-label={`Directions to ${s.name}`}><Icon name="lucide:navigation" class="size-5" /></a>
+            <a href={s.link} target="_blank" rel="noopener" class="grid size-11 shrink-0 place-items-center rounded-full bg-peacock-800 text-white" aria-label={`Directions to ${s.name}`}><Icon name="lucide:navigation" class="size-5" /></a>
           </div>
         </article>
       ))}

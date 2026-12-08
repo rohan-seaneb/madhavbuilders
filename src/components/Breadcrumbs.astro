@@ -6,7 +6,7 @@ const { items, dark = true } = Astro.props;
 ---
 
 <nav aria-label="Breadcrumb">
-  <ol class:list={['flex flex-wrap items-center gap-1 text-[0.95rem] font-medium', dark ? 'text-white/85' : 'text-stone']}>
+  <ol class:list={['flex flex-wrap items-center gap-1 text-sm font-medium', dark ? 'text-white/85' : 'text-stone']}>
     {
       items.map((it, i) => (
         <li class="flex items-center gap-1">

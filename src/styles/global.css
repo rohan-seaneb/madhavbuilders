@@ -1,15 +1,43 @@
 @import 'tailwindcss';
 
 /*
-  Design tokens — all text/background pairs below meet WCAG 2.2 AA contrast:
-  ink #1c1a17 on cream  ≈ 16.5:1   ink-soft #3d3934 on cream ≈ 10.6:1
-  muted #5f5951 on cream ≈ 6.4:1    gold-800 #7a4810 on cream/sand ≈ 7:1+
-  gold-300 #f0c962 on ink ≈ 11:1    white/75 on ink ≈ 9:1
+  Design tokens. Roles:
+  - Gold (from the logo's "M"): buttons, the logo and the hero accent only.
+  - Peacock (from the feather in the logo, Madhav's emblem): dark sections, links, labels, icons.
+  - Ink: text. Limewash: page background.
+  All text/background pairs below meet WCAG 2.2 AA contrast:
+  ink #1c1a17 on limewash ≈ 16:1      stone #5f5951 on limewash/peacock-50 ≈ 6.3:1
+  peacock-800 #124649 on white ≈ 10:1  peacock-700 #175759 on white ≈ 8:1
+  white/75 on peacock-900 ≈ 8:1        gold-300 #f0c962 on peacock-900 ≈ 8.5:1
 */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Marcellus', 'Iowan Old Style', Georgia, serif; /* echoes the flared gold “M” of the logo */
   --font-script: 'Pacifico', 'Brush Script MT', cursive; /* echoes “Builders” in the logo */
+
+  /* Type scale: 17px body, steps of roughly 1.2–1.25 (Bringhurst-style) */
+  --text-xs: 0.8125rem; /* 13 */
+  --text-sm: 0.9375rem; /* 15 */
+  --text-base: 1.0625rem; /* 17 */
+  --text-lg: 1.25rem; /* 20 */
+  --text-xl: 1.5rem; /* 24 */
+  --text-2xl: 1.75rem; /* 28 */
+  --text-3xl: 2.25rem; /* 36 */
+  --text-4xl: 2.75rem; /* 44 */
+  --text-5xl: 3.5rem; /* 56 */
+  --text-6xl: 4.25rem; /* 68 */
+  --text-7xl: 5rem; /* 80 */
+
+  --color-peacock-50: #eef6f5;
+  --color-peacock-100: #d6eae8;
+  --color-peacock-200: #acd4d1;
+  --color-peacock-300: #7fbcb8;
+  --color-peacock-400: #4f9f9c;
+  --color-peacock-500: #2f8483;
+  --color-peacock-600: #1f6b6c;
+  --color-peacock-700: #175759;
+  --color-peacock-800: #124649;
+  --color-peacock-900: #0d3436;
 
   --color-gold-50: #fdf8ec;
   --color-gold-100: #faeecd;
@@ -25,8 +53,8 @@
   --color-ink: #1c1a17;
   --color-ink-soft: #3d3934;
   --color-stone: #5f5951;
-  --color-cream: #fbf8f2;
-  --color-sand: #f3ecdf;
+  --color-cream: #f7f7f4; /* limewash */
+  --color-sand: #eef6f5; /* = peacock-50, tinted sections */
   --color-wa: #0b7a5f; /* accessible WhatsApp green: white text ≈ 5.6:1 */
 
   --shadow-soft: 0 1px 2px rgb(28 26 23 / 0.04), 0 12px 32px -12px rgb(28 26 23 / 0.16);
@@ -37,7 +65,7 @@
   background: linear-gradient(120deg, #e6ad35 0%, #f3cd6a 50%, #e0a526 100%);
 }
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 text-[0.95rem] font-semibold transition duration-200 active:scale-[0.98];
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition duration-200 active:scale-[0.98];
 }
 
 @layer base {
@@ -49,7 +77,7 @@
     text-size-adjust: 100%;
   }
   body {
-    @apply bg-cream font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+    @apply bg-cream font-sans text-base leading-relaxed text-ink antialiased;
   }
   h1, h2, h3, h4 {
     @apply font-display font-normal tracking-[-0.005em] text-balance text-ink;
@@ -68,6 +96,7 @@
     border-radius: 0.5rem;
   }
   .bg-ink :focus-visible,
+  .bg-peacock-900 :focus-visible,
   .on-dark :focus-visible {
     outline-color: #f0c962;
     box-shadow: 0 0 0 6px #1c1a17;
@@ -100,7 +129,7 @@
     @apply btn bg-wa text-white hover:brightness-110;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-[0.95rem] font-semibold text-gold-800;
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-peacock-700;
   }
   .card {
     @apply rounded-2xl border border-ink/8 bg-white shadow-soft;
@@ -109,7 +138,7 @@
     @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
   }
   .link {
-    @apply font-semibold text-gold-800 underline decoration-gold-400 decoration-2 underline-offset-4 hover:decoration-gold-800;
+    @apply font-semibold text-peacock-800 underline decoration-peacock-300 decoration-2 underline-offset-4 hover:decoration-peacock-800;
   }
   .prose-mb p {
     @apply mb-4 text-ink-soft;
@@ -142,7 +171,7 @@
 /* Horizontal snap scroller (keyboard focusable via tabindex) */
 .snap-row {
   scrollbar-width: thin;
-  scrollbar-color: #c9bfae transparent;
+  scrollbar-color: #acd4d1 transparent;
 }
 
 /* Accent words in headings: deep gold on light, bright gold on dark (both AA) */
@@ -153,6 +182,7 @@
   letter-spacing: 0;
 }
 .bg-ink .text-accent,
+.bg-peacock-900 .text-accent,
 .on-dark .text-accent {
   color: var(--color-gold-300);
 }

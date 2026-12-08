@@ -53,9 +53,9 @@ const brochures = PROJECTS.filter((p, i, all) => all.findIndex((x) => x.brochure
       <ul class="mt-12 grid gap-5 md:grid-cols-3">
         {brochures.map((p) => (
           <li class="card flex flex-col p-6">
-            <span class="grid size-12 place-items-center rounded-xl bg-gold-100 text-gold-900" aria-hidden="true"><Icon name="lucide:file-text" class="size-6" /></span>
+            <span class="grid size-12 place-items-center rounded-xl bg-peacock-50 text-peacock-900" aria-hidden="true"><Icon name="lucide:file-text" class="size-6" /></span>
             <h3 class="mt-4 text-xl">{p.brochure.label.replace(' brochure', '')}</h3>
-            <p class="mt-1 text-[0.95rem] text-stone">{p.city}</p>
+            <p class="mt-1 text-sm text-stone">{p.city}</p>
             <BrochureButton project={p} variant="dark" class="mt-5 w-full" />
           </li>
         ))}

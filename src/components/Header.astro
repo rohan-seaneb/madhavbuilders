@@ -27,8 +27,8 @@ const simple = [
   { key: 'contact', label: 'Contact', href: '/contact/' },
 ];
 const linkCls = (active: boolean) =>
-  `relative inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-[0.95rem] font-medium whitespace-nowrap transition xl:px-4 ${
-    active ? 'font-semibold text-ink after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-gold-600' : 'text-ink-soft hover:bg-sand hover:text-ink'
+  `relative inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition xl:px-4 ${
+    active ? 'font-semibold text-ink after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-peacock-600' : 'text-ink-soft hover:bg-sand hover:text-ink'
   }`;
 ---
 
@@ -53,8 +53,8 @@ const linkCls = (active: boolean) =>
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href={`tel:${SITE.phone}`} class="hidden min-h-11 items-center gap-2 rounded-lg px-2 text-[0.95rem] font-semibold text-ink hover:bg-sand sm:inline-flex" aria-label={`Call ${SITE.phoneDisplay}`}>
-        <span class="grid size-9 place-items-center rounded-full bg-gold-100 text-gold-800"><Icon name="lucide:phone" class="size-4" aria-hidden="true" /></span>
+      <a href={`tel:${SITE.phone}`} class="hidden min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-ink hover:bg-sand sm:inline-flex" aria-label={`Call ${SITE.phoneDisplay}`}>
+        <span class="grid size-9 place-items-center rounded-full bg-peacock-50 text-peacock-800"><Icon name="lucide:phone" class="size-4" aria-hidden="true" /></span>
         <span class="hidden xl:inline">{SITE.phoneDisplay}</span>
       </a>
       <a href={url('/contact/')} class="btn-gold hidden !min-h-11 !px-5 !py-2 whitespace-nowrap md:inline-flex">Book a Site Visit</a>
@@ -101,13 +101,13 @@ const linkCls = (active: boolean) =>
             {explore.map((e) => (
               <li>
                 <a href={url(e.href)} class="flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium text-ink hover:bg-sand">
-                  <Icon name={e.icon} class="size-5 text-gold-800" aria-hidden="true" />{e.label}
+                  <Icon name={e.icon} class="size-5 text-peacock-800" aria-hidden="true" />{e.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        <div class="rounded-xl bg-ink p-5 text-white">
+        <div class="rounded-xl bg-peacock-900 p-5 text-white">
           <p class="font-display text-lg">Plan a site visit</p>
           <p class="mt-1 text-sm text-white/80">Open all days, 9:30 AM – 7 PM</p>
           <a href={`tel:${SITE.phone}`} class="btn-gold mt-4 w-full !min-h-11"><Icon name="lucide:phone" class="size-4" aria-hidden="true" />{SITE.phoneDisplay}</a>
@@ -120,15 +120,15 @@ const linkCls = (active: boolean) =>
   <div id="mobile-menu" class="border-t border-ink/10 bg-white lg:hidden" hidden>
     <nav aria-label="Main (mobile)" class="container-x py-4">
       <ul class="grid gap-1">
-        <li><a href={url('/')} aria-current={section === 'home' ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-xl px-4 text-base font-semibold', section === 'home' ? 'bg-gold-100' : 'hover:bg-sand']}>Home</a></li>
+        <li><a href={url('/')} aria-current={section === 'home' ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-xl px-4 text-base font-semibold', section === 'home' ? 'bg-peacock-50' : 'hover:bg-sand']}>Home</a></li>
         <li>
-          <button type="button" class:list={['flex min-h-12 w-full items-center justify-between rounded-xl px-4 text-base font-semibold', section === 'projects' ? 'bg-gold-100' : 'hover:bg-sand']} aria-expanded="false" aria-controls="m-projects" data-acc>
+          <button type="button" class:list={['flex min-h-12 w-full items-center justify-between rounded-xl px-4 text-base font-semibold', section === 'projects' ? 'bg-peacock-50' : 'hover:bg-sand']} aria-expanded="false" aria-controls="m-projects" data-acc>
             Projects <Icon name="lucide:chevron-down" class="size-5 transition-transform" aria-hidden="true" data-chevron />
           </button>
           <div id="m-projects" class="px-2 pb-2" hidden>
             {cities.map((c) => (
               <div class="mt-3">
-                <p class="px-2 text-sm font-semibold text-gold-800">{c.city}</p>
+                <p class="px-2 text-sm font-semibold text-peacock-800">{c.city}</p>
                 <ul class="mt-1 grid gap-1">
                   {c.items.map((p) => (
                     <li>
@@ -142,11 +142,11 @@ const linkCls = (active: boolean) =>
               </div>
             ))}
             <ul class="mt-3 grid gap-1 border-t border-ink/10 pt-3">
-              {explore.map((e) => <li><a href={url(e.href)} class="flex min-h-11 items-center gap-3 rounded-xl px-2 font-medium hover:bg-sand"><Icon name={e.icon} class="size-5 text-gold-800" aria-hidden="true" />{e.label}</a></li>)}
+              {explore.map((e) => <li><a href={url(e.href)} class="flex min-h-11 items-center gap-3 rounded-xl px-2 font-medium hover:bg-sand"><Icon name={e.icon} class="size-5 text-peacock-800" aria-hidden="true" />{e.label}</a></li>)}
             </ul>
           </div>
         </li>
-        {simple.map((s) => <li><a href={url(s.href)} aria-current={section === s.key ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-xl px-4 text-base font-semibold', section === s.key ? 'bg-gold-100' : 'hover:bg-sand']}>{s.label}</a></li>)}
+        {simple.map((s) => <li><a href={url(s.href)} aria-current={section === s.key ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-xl px-4 text-base font-semibold', section === s.key ? 'bg-peacock-50' : 'hover:bg-sand']}>{s.label}</a></li>)}
       </ul>
       <div class="mt-4 grid grid-cols-2 gap-3">
         <a href={`tel:${SITE.phone}`} class="btn-outline"><Icon name="lucide:phone" class="size-4" aria-hidden="true" /> Call us</a>

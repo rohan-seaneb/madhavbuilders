@@ -25,20 +25,20 @@ const social = [
 const logoH = 64;
 ---
 
-<footer class="on-dark bg-ink text-white/80">
+<footer class="on-dark bg-peacock-900 text-white/80">
   <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
     <div class="lg:col-span-4">
       <div class="inline-flex rounded-xl bg-white px-4 py-3">
         <Image src={logo} alt={SITE.name} width={Math.round((logoH * logo.width) / logo.height)} height={logoH} densities={[1, 2]} class="h-16 w-auto" />
       </div>
-      <p class="mt-6 max-w-sm text-[0.95rem] leading-relaxed">
+      <p class="mt-6 max-w-sm text-sm leading-relaxed">
         Your trusted partner in crafting luxurious living experiences. For over a decade, we have delivered homes that are not just walls and a roof, but havens of comfort, convenience and modern living in Anand &amp; Vadodara.
       </p>
       <ul class="mt-6 flex gap-3" aria-label="Social and contact links">
         {
           social.map((s) => (
             <li>
-              <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} class="grid size-11 place-items-center rounded-full border border-white/30 transition hover:border-gold-300 hover:bg-gold-300 hover:text-ink">
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} class="grid size-11 place-items-center rounded-full border border-white/30 transition hover:border-peacock-200 hover:bg-gold-300 hover:text-ink">
                 <Icon name={s.icon} class="size-5" aria-hidden="true" />
               </a>
             </li>
@@ -65,14 +65,14 @@ const logoH = 64;
 
     <nav aria-labelledby="footer-links" class="lg:col-span-2">
       <h2 id="footer-links" class="font-sans text-base font-semibold text-gold-300">Useful links</h2>
-      <ul class="mt-5 space-y-1 text-[0.95rem]">
+      <ul class="mt-5 space-y-1 text-sm">
         {quick.map((q) => <li><a href={url(q.href)} class="inline-block py-1.5 hover:text-white hover:underline">{q.label}</a></li>)}
       </ul>
     </nav>
 
     <div class="lg:col-span-3">
       <h2 class="font-sans text-base font-semibold text-gold-300">Contact</h2>
-      <address class="mt-5 space-y-4 text-[0.95rem] not-italic">
+      <address class="mt-5 space-y-4 text-sm not-italic">
         <p class="flex gap-3"><Icon name="lucide:map-pin" class="mt-1 size-4 shrink-0 text-gold-300" aria-hidden="true" /><span>{SITE.address.street}, {SITE.address.locality} {SITE.address.postalCode}, {SITE.address.region}, India</span></p>
         <p class="flex gap-3">
           <Icon name="lucide:phone" class="mt-1 size-4 shrink-0 text-gold-300" aria-hidden="true" />

@@ -91,7 +91,7 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
     <div class="container-x flex items-center gap-4">
       <!-- project name for context on larger screens -->
       <p class="hidden max-w-64 shrink-0 truncate border-r border-ink/10 py-2 pr-4 font-display text-lg text-ink lg:block" aria-hidden="true">{p.name}</p>
-      <ul data-tabs class="no-scrollbar -mr-5 flex min-w-0 flex-1 gap-1 overflow-x-auto scroll-smooth py-2 pr-5 text-[0.95rem] font-semibold whitespace-nowrap lg:mr-0 lg:pr-0">
+      <ul data-tabs class="no-scrollbar -mr-5 flex min-w-0 flex-1 gap-1 overflow-x-auto scroll-smooth py-2 pr-5 text-sm font-semibold whitespace-nowrap lg:mr-0 lg:pr-0">
         {
           sections.map((s, i) => (
             <li>
@@ -127,18 +127,18 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
           {p.description.map((d) => <p>{d}</p>)}
         </div>
         {p.rera && (
-          <div class="mt-6 flex gap-3 rounded-xl border border-gold-300 bg-gold-50 p-4 text-[0.95rem]">
-            <Icon name="lucide:shield-check" class="mt-0.5 size-5 shrink-0 text-gold-800" aria-hidden="true" />
+          <div class="mt-6 flex gap-3 rounded-xl border border-peacock-200 bg-peacock-50 p-4 text-sm">
+            <Icon name="lucide:shield-check" class="mt-0.5 size-5 shrink-0 text-peacock-800" aria-hidden="true" />
             <p><strong>GujRERA No.:</strong> <span class="break-all">{p.rera}</span> — <a class="link" href="https://gujrera.gujarat.gov.in/" target="_blank" rel="noopener">verify on gujrera.gujarat.gov.in<span class="sr-only"> (opens in a new tab)</span></a></p>
           </div>
         )}
 
         <!-- Brochure download -->
         <div class="mt-8 flex flex-col gap-5 rounded-2xl border border-ink/15 bg-white p-6 sm:flex-row sm:items-center">
-          <span class="grid size-14 shrink-0 place-items-center rounded-xl bg-gold-100 text-gold-900" aria-hidden="true"><Icon name="lucide:file-down" class="size-7" /></span>
+          <span class="grid size-14 shrink-0 place-items-center rounded-xl bg-peacock-50 text-peacock-900" aria-hidden="true"><Icon name="lucide:file-down" class="size-7" /></span>
           <div class="flex-1">
             <h2 class="text-xl">Download the e-brochure</h2>
-            <p class="text-[0.95rem] text-stone">Plans, specifications, amenities and payment terms in one PDF.</p>
+            <p class="text-sm text-stone">Plans, specifications, amenities and payment terms in one PDF.</p>
           </div>
           <BrochureButton project={p} variant="dark" />
         </div>
@@ -149,7 +149,7 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
           <dl class="mt-6 space-y-4">
             {facts.map((f) => (
               <div class="grid grid-cols-[auto_1fr] items-center gap-x-4">
-                <span class="row-span-2 grid size-10 place-items-center rounded-xl bg-gold-100 text-gold-900" aria-hidden="true"><Icon name={f.icon} class="size-5" /></span>
+                <span class="row-span-2 grid size-10 place-items-center rounded-xl bg-peacock-50 text-peacock-900" aria-hidden="true"><Icon name={f.icon} class="size-5" /></span>
                 <dt class="text-sm text-stone">{f.label}</dt>
                 <dd class="font-semibold">{f.value}</dd>
               </div>
@@ -158,13 +158,13 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
           {p.team && (
             <div class="mt-6 border-t border-ink/10 pt-5">
               <h3 class="font-sans text-base font-semibold text-stone">Project team</h3>
-              <ul class="mt-3 space-y-2 text-[0.95rem]">{p.team.map((t) => <li><span class="font-semibold">{t.role}:</span> {t.name}</li>)}</ul>
+              <ul class="mt-3 space-y-2 text-sm">{p.team.map((t) => <li><span class="font-semibold">{t.role}:</span> {t.name}</li>)}</ul>
             </div>
           )}
           <h3 class="mt-6 font-sans text-base font-semibold text-stone">Call our team</h3>
           <ul class="mt-3 grid gap-2">
             {contacts.map((c) => (
-              <li><a href={`tel:${c.phone}`} class="btn-outline w-full justify-between"><span class="flex items-center gap-2"><Icon name="lucide:phone" class="size-4 text-gold-800" aria-hidden="true" />{c.label}</span>{c.display}</a></li>
+              <li><a href={`tel:${c.phone}`} class="btn-outline w-full justify-between"><span class="flex items-center gap-2"><Icon name="lucide:phone" class="size-4 text-peacock-800" aria-hidden="true" />{c.label}</span>{c.display}</a></li>
             ))}
           </ul>
         </div>
@@ -204,7 +204,7 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
             </a>
             <div class="flex flex-col justify-center bg-sand p-6 sm:p-8 lg:col-span-4">
               <h3 class="text-2xl">{pl.title}</h3>
-              {pl.details && <ul class="mt-4 space-y-2.5 text-[0.95rem]">{pl.details.map((d) => <li class="flex gap-2"><Icon name="lucide:check" class="mt-1 size-4 shrink-0 text-gold-800" aria-hidden="true" />{d}</li>)}</ul>}
+              {pl.details && <ul class="mt-4 space-y-2.5 text-sm">{pl.details.map((d) => <li class="flex gap-2"><Icon name="lucide:check" class="mt-1 size-4 shrink-0 text-peacock-800" aria-hidden="true" />{d}</li>)}</ul>}
               <BrochureButton project={p} variant="outline" class="mt-6 w-fit" />
             </div>
           </article>
@@ -214,13 +214,13 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
   </section>
 
   <!-- AMENITIES -->
-  <section id="amenities" class="section bg-ink" aria-labelledby="amenities-title">
+  <section id="amenities" class="section bg-peacock-900" aria-labelledby="amenities-title">
     <div class="container-x">
       <SectionHeading id="amenities-title" dark title="Amenities" />
       <ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {p.amenities.map((a) => (
-          <li class="flex flex-col gap-3 rounded-xl border border-white/15 bg-white/5 p-4 text-[0.95rem] text-white sm:flex-row sm:items-center sm:p-5">
-            <span class="bg-gold-gradient grid size-11 shrink-0 place-items-center rounded-lg text-ink" aria-hidden="true"><Icon name={a.icon} class="size-5" /></span>
+          <li class="flex flex-col gap-3 rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white sm:flex-row sm:items-center sm:p-5">
+            <span class="bg-peacock-50 grid size-11 shrink-0 place-items-center rounded-lg text-peacock-800" aria-hidden="true"><Icon name={a.icon} class="size-5" /></span>
             {a.label}
           </li>
         ))}
@@ -237,10 +237,10 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
           {p.specifications.map((s) => (
             <div class="card p-5">
               <div class="flex items-center gap-3">
-                <span class="grid size-10 place-items-center rounded-lg bg-ink text-gold-300" aria-hidden="true"><Icon name={s.icon} class="size-5" /></span>
+                <span class="grid size-10 place-items-center rounded-lg bg-peacock-800 text-gold-200" aria-hidden="true"><Icon name={s.icon} class="size-5" /></span>
                 <h3 class="font-sans text-base font-bold">{s.title}</h3>
               </div>
-              <ul class="mt-4 space-y-2 text-[0.95rem] text-ink-soft">{s.items.map((it) => <li class="flex gap-2"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-gold-700" aria-hidden="true"></span>{it}</li>)}</ul>
+              <ul class="mt-4 space-y-2 text-sm text-ink-soft">{s.items.map((it) => <li class="flex gap-2"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-peacock-600" aria-hidden="true"></span>{it}</li>)}</ul>
             </div>
           ))}
         </div>
@@ -251,12 +251,12 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
           <p class="mt-3 font-display text-3xl sm:text-4xl">Pay as we build</p>
           {p.payment.map((plan) => (
             <div class="card mt-8 p-6">
-              <h3 class="font-sans text-base font-semibold text-gold-800">{plan.title}</h3>
+              <h3 class="font-sans text-base font-semibold text-peacock-800">{plan.title}</h3>
               <ol class="mt-4 space-y-3">
                 {plan.stages.map((st) => (
                   <li class="flex items-center gap-3">
-                    <span class="grid h-9 w-14 shrink-0 place-items-center rounded-lg bg-gold-100 text-sm font-bold text-gold-900">{st.pct}</span>
-                    <span class="text-[0.95rem]">{st.stage}</span>
+                    <span class="grid h-9 w-14 shrink-0 place-items-center rounded-lg bg-peacock-50 text-sm font-bold text-peacock-900">{st.pct}</span>
+                    <span class="text-sm">{st.stage}</span>
                   </li>
                 ))}
               </ol>
@@ -274,8 +274,8 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
         <SectionHeading id="location-title" align="left" title="Location" intro={p.address} />
         <ul class="mt-8 grid gap-3 sm:grid-cols-2">
           {p.landmarks.map((l) => (
-            <li class="flex items-center gap-3 rounded-xl bg-cream p-3 text-[0.95rem] font-medium">
-              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-gold-800 shadow-sm" aria-hidden="true"><Icon name={l.icon} class="size-4" /></span>{l.name}
+            <li class="flex items-center gap-3 rounded-xl bg-cream p-3 text-sm font-medium">
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-peacock-800 shadow-sm" aria-hidden="true"><Icon name={l.icon} class="size-4" /></span>{l.name}
             </li>
           ))}
         </ul>
@@ -320,7 +320,7 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
   <dialog id="lightbox" aria-label="Enlarged image" class="m-auto max-h-[94vh] max-w-[94vw] overflow-visible bg-transparent p-0 backdrop:bg-ink/90">
     <figure class="relative">
       <img alt="" class="max-h-[86vh] w-auto rounded-xl bg-white object-contain" />
-      <figcaption class="mt-2 text-center text-[0.95rem] text-white"></figcaption>
+      <figcaption class="mt-2 text-center text-sm text-white"></figcaption>
       <button type="button" data-close class="absolute -top-3 -right-3 grid size-12 place-items-center rounded-full bg-white text-ink shadow-soft" aria-label="Close enlarged image"><Icon name="lucide:x" class="size-6" aria-hidden="true" /></button>
     </figure>
   </dialog>
