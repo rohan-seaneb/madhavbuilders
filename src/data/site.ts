@@ -69,10 +69,10 @@ export const TESTIMONIALS = [
 ];
 
 export const VALUES = [
-  { icon: 'lucide:hard-hat', title: 'Quality Construction', text: 'Uncompromising craftsmanship, built to last — where luxury meets longevity for peace of mind.' },
-  { icon: 'lucide:badge-indian-rupee', title: 'Affordable Pricing', text: 'Premium homes at honest, transparent prices with easy stage-wise payment plans.' },
-  { icon: 'lucide:gem', title: 'Elegant Look', text: 'Timeless elevations, thoughtful layouts and finishes that make every home stand out.' },
-  { icon: 'lucide:shield-check', title: 'Exquisite Properties', text: 'Gated, secure, well-planned communities in fast-growing, well-connected locations.' },
+  { icon: 'lucide:hard-hat', title: 'Quality construction', text: 'Branded materials and careful workmanship, so homes stay sound for decades.' },
+  { icon: 'lucide:badge-indian-rupee', title: 'Clear pricing', text: 'Transparent prices with payments linked to construction stages.' },
+  { icon: 'lucide:gem', title: 'Lasting design', text: 'Classical elevations and practical layouts that age well.' },
+  { icon: 'lucide:shield-check', title: 'Planned communities', text: 'Gated campuses in well-connected locations, with gardens and play areas.' },
 ];
 
 export const HOME_FAQ = [

@@ -175,7 +175,7 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
   <!-- GALLERY -->
   <section id="gallery" class="section bg-white" aria-labelledby="gallery-title">
     <div class="container-x">
-      <SectionHeading id="gallery-title" title={`A glimpse of life at ${p.name}`} />
+      <SectionHeading id="gallery-title" title="Gallery" />
       <ul class="snap-row -mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0" aria-label="Project images">
         {p.gallery.map((g, i) => (
           <li class:list={['w-[85%] shrink-0 snap-center md:w-auto', i === 0 ? 'md:col-span-4 md:row-span-2' : 'md:col-span-2']}>
@@ -195,7 +195,7 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
   <!-- PLANS -->
   <section id="plans" class="section" aria-labelledby="plans-title">
     <div class="container-x">
-      <SectionHeading id="plans-title" title="Thoughtfully planned spaces" />
+      <SectionHeading id="plans-title" title="Plans and layout" />
       <div class="mt-12 space-y-8">
         {p.plans.map((pl, i) => (
           <article class="card grid overflow-hidden lg:grid-cols-12">
@@ -216,7 +216,7 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
   <!-- AMENITIES -->
   <section id="amenities" class="section bg-ink" aria-labelledby="amenities-title">
     <div class="container-x">
-      <SectionHeading id="amenities-title" dark title="Valuable amenities for everyday comfort" />
+      <SectionHeading id="amenities-title" dark title="Amenities" />
       <ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {p.amenities.map((a) => (
           <li class="flex flex-col gap-3 rounded-xl border border-white/15 bg-white/5 p-4 text-[0.95rem] text-white sm:flex-row sm:items-center sm:p-5">
@@ -232,7 +232,7 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
   <section id="specifications" class="section" aria-labelledby="specs-title">
     <div class="container-x grid gap-12 lg:grid-cols-12">
       <div class="lg:col-span-7">
-        <SectionHeading id="specs-title" align="left" title="Built with premium materials" />
+        <SectionHeading id="specs-title" align="left" title="Specifications" />
         <div class="mt-8 grid gap-4 sm:grid-cols-2">
           {p.specifications.map((s) => (
             <div class="card p-5">
@@ -271,7 +271,7 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
   <section id="location" class="section bg-white" aria-labelledby="location-title">
     <div class="container-x grid gap-10 lg:grid-cols-2">
       <div>
-        <SectionHeading id="location-title" align="left" title={`Everything close to ${p.name}`} intro={p.address} />
+        <SectionHeading id="location-title" align="left" title="Location" intro={p.address} />
         <ul class="mt-8 grid gap-3 sm:grid-cols-2">
           {p.landmarks.map((l) => (
             <li class="flex items-center gap-3 rounded-xl bg-cream p-3 text-[0.95rem] font-medium">
@@ -291,7 +291,7 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
   <section id="faq" class="section" aria-labelledby="faq-title">
     <div class="container-x grid gap-12 lg:grid-cols-2">
       <div>
-        <SectionHeading id="faq-title" align="left" title={`${p.name} — frequently asked`} />
+        <SectionHeading id="faq-title" align="left" title={`Questions about ${p.name}`} />
         <div class="mt-8"><FAQ faqs={p.faqs} /></div>
       </div>
       <div id="enquire" class="lg:pt-16">

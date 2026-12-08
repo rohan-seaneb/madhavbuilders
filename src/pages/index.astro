@@ -8,7 +8,6 @@ import Testimonials from '../components/Testimonials.astro';
 import FAQ from '../components/FAQ.astro';
 import CTABand from '../components/CTABand.astro';
 import ContactPanel from '../components/ContactPanel.astro';
-import StatusBadge from '../components/StatusBadge.astro';
 import BrochureButton from '../components/BrochureButton.astro';
 import { PROJECTS, getProject } from '../data/projects';
 import { SITE, VALUES, HOME_FAQ } from '../data/site';
@@ -17,33 +16,34 @@ import { faqSchema, itemListSchema } from '../lib/schema';
 import heroImg from '../assets/images/villa-hero.jpg';
 import entrance from '../assets/images/villa-entrance.jpg';
 import upvanGarden from '../assets/images/upvan-garden.jpg';
-import upvanLogo from '../assets/brand/madhav-upvan-logo.png';
 
 const villa = getProject('madhav-villa');
 const upvan = getProject('madhav-upvan');
-const totalUnits = 38 + 22 + 1 + 18 + 63 + 42 + 3;
+const arcade = getProject('madhav-arcade');
+const mukti = getProject('muktidham-apartments');
 
-const stats = [
-  { value: SITE.experience, label: 'Years of trust', icon: 'lucide:award' },
-  { value: String(PROJECTS.length), label: 'Landmark projects', icon: 'lucide:building-2' },
-  { value: `${totalUnits}+`, label: 'Homes, plots & shops', icon: 'lucide:key-round' },
-  { value: '2', label: 'Cities: Anand & Vadodara', icon: 'lucide:map-pinned' },
+// Real numbers from each project, each linking to it
+const figures = [
+  { slug: villa.slug, value: villa.stats[0].value, label: 'villas at Madhav Villa, completed' },
+  { slug: upvan.slug, value: upvan.stats[0].value, label: 'duplexes and plots at Madhav Upvan, booking open' },
+  { slug: arcade.slug, value: arcade.stats[0].value, label: 'shops at Madhav Arcade, completed' },
+  { slug: mukti.slug, value: mukti.stats[0].value, label: 'apartments at Muktidham, Manjalpur' },
 ];
 
 const steps = [
   { icon: 'lucide:phone-call', title: 'Enquire', text: 'Call or WhatsApp us — we respond the same day.' },
-  { icon: 'lucide:map', title: 'Site Visit', text: 'Guided walkthrough of homes, plots and amenities.' },
-  { icon: 'lucide:file-check-2', title: 'Book & Finance', text: 'Transparent paperwork with home-loan assistance from leading banks.' },
-  { icon: 'lucide:key-round', title: 'Move In', text: 'Stage-wise construction updates till possession day.' },
+  { icon: 'lucide:map', title: 'Site visit', text: 'Guided walkthrough of homes, plots and amenities.' },
+  { icon: 'lucide:file-check-2', title: 'Book and finance', text: 'Transparent paperwork with home-loan assistance from leading banks.' },
+  { icon: 'lucide:key-round', title: 'Move in', text: 'Stage-wise construction updates till possession day.' },
 ];
 
 const why = [
-  { icon: 'lucide:shield-check', title: 'Gated & Secure', text: 'Compound wall, security cabin, 24×7 guards and CCTV across every campus.' },
-  { icon: 'lucide:trees', title: 'Green Living', text: 'Landscaped gardens, kids’ play areas and senior citizen zones.' },
-  { icon: 'lucide:hammer', title: 'Branded Materials', text: 'Vitrified flooring, granite kitchens, ISI wiring, branded fittings.' },
-  { icon: 'lucide:route', title: 'Wide RCC Roads', text: '35–40 ft campus roads with designer street lights.' },
-  { icon: 'lucide:flame', title: 'Modern Utilities', text: 'PNG gas line, 24-hour water with borewell backup, solar in towers.' },
-  { icon: 'lucide:badge-indian-rupee', title: 'Easy Payments', text: 'Stage-linked payment plans — pay as construction progresses.' },
+  { icon: 'lucide:shield-check', title: 'Gated and guarded', text: 'Compound wall, security cabin, 24×7 guards and CCTV.' },
+  { icon: 'lucide:trees', title: 'Gardens and play areas', text: 'Landscaped gardens, a children’s play area and a seating zone for seniors.' },
+  { icon: 'lucide:hammer', title: 'Branded materials', text: 'Vitrified flooring, granite kitchen platforms, ISI wiring and branded fittings.' },
+  { icon: 'lucide:route', title: 'Wide internal roads', text: '35–40 ft RCC roads with street lights.' },
+  { icon: 'lucide:flame', title: 'Gas and water', text: 'PNG gas line and 24-hour water with borewell backup.' },
+  { icon: 'lucide:badge-indian-rupee', title: 'Stage-linked payments', text: 'You pay as construction progresses, not all up front.' },
 ];
 ---
 
@@ -53,103 +53,60 @@ const why = [
   keywords={['builders in Anand', 'real estate developer Anand', '3 BHK villa Anand', 'open plots Anand', 'property on Vidyanagar Vadtal Road', 'flats in Manjalpur Vadodara']}
   schema={[faqSchema(HOME_FAQ), itemListSchema(PROJECTS.map((p) => ({ name: p.name, path: `/projects/${p.slug}/` })))]}
 >
-  <!-- HERO -->
+  <!-- HERO: the finished villas, stated as fact, with every project's real numbers -->
   <section class="relative isolate overflow-hidden bg-ink">
-    <Image src={heroImg} alt="" widths={[640, 960, 1280, 1600, 2000]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover" loading="eager" fetchpriority="high" />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink/85 via-ink/75 to-ink/95 lg:bg-gradient-to-r lg:from-ink/95 lg:via-ink/80 lg:to-ink/30"></div>
+    <Image src={heroImg} alt="" widths={[640, 960, 1280, 1600, 2000]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover object-[60%_center]" loading="eager" fetchpriority="high" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/20 lg:via-ink/45 lg:to-transparent"></div>
+    <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/80 via-ink/30 to-transparent lg:block"></div>
 
-    <div class="container-x grid min-h-[calc(100svh-5rem)] items-center gap-10 py-14 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-12 lg:py-20">
-      <div class="lg:col-span-7">
-        <h1 class="text-[2.5rem] leading-[1.08] text-white sm:text-6xl lg:text-[4.25rem]">
-          Luxury homes, <span class="text-accent">thoughtfully built</span> in Anand
-        </h1>
-        <p class="mt-6 max-w-xl text-lg text-white/85">
-          For over a decade, Madhav Builders has created gated villas, duplexes, open plots and apartments built on quality, integrity and a promise of lasting comfort.
-        </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={url('/projects/')} class="btn-gold">Explore our Projects</a>
-          <a href={url('/contact/#enquiry')} class="btn-ghost"><Icon name="lucide:calendar-check" class="size-5" aria-hidden="true" /> Book a Site Visit</a>
-        </div>
-        <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[0.95rem] text-white/85">
-          <li class="flex items-center gap-2"><Icon name="lucide:badge-check" class="size-4 text-gold-300" />Gated communities</li>
-          <li class="flex items-center gap-2"><Icon name="lucide:badge-check" class="size-4 text-gold-300" />Home-loan assistance</li>
-          <li class="flex items-center gap-2"><Icon name="lucide:badge-check" class="size-4 text-gold-300" />RERA-registered projects</li>
-        </ul>
+    <div class="container-x flex min-h-[calc(100svh-5rem)] flex-col justify-end pt-24 pb-8 lg:min-h-[calc(100svh-6rem)] lg:pb-10">
+      <h1 class="max-w-4xl text-[2.6rem] leading-[1.05] text-white sm:text-6xl lg:text-7xl">
+        {villa.stats[0].value} villas handed over in Anand. <span class="text-accent">Madhav Upvan</span> is now booking.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg text-white/90">
+        Madhav Builders develops gated villas, duplexes, open plots and shops on Vidyanagar–Vadtal Road in Anand, and apartments in Manjalpur, Vadodara.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={url('/projects/madhav-upvan/')} class="btn-gold">See Madhav Upvan</a>
+        <a href={url('/contact/#enquiry')} class="btn-ghost"><Icon name="lucide:calendar-check" class="size-5" aria-hidden="true" /> Book a site visit</a>
       </div>
 
-      <!-- Floating featured card -->
-      <div class="lg:col-span-5 lg:justify-self-end">
-        <div class="w-full max-w-md rounded-2xl border border-white/20 bg-ink/70 p-5 text-white shadow-2xl backdrop-blur-xl">
-          <div class="flex items-center justify-between">
-            <h2 class="font-sans text-sm font-semibold text-gold-200">Now booking</h2>
-            <StatusBadge status={upvan.status} />
-          </div>
-          <div class="mt-4 rounded-xl bg-white p-4">
-            <Image src={upvanLogo} alt="Madhav Upvan logo" width={260} class="mx-auto h-16 w-auto" />
-          </div>
-          <p class="mt-4 font-display text-2xl">3 &amp; 4 BHK Duplexes + Open Plots</p>
-          <p class="mt-1 flex items-center gap-1.5 text-[0.95rem] text-white/85"><Icon name="lucide:map-pin" class="size-4" aria-hidden="true" />{upvan.locality}, Anand</p>
-          <dl class="mt-5 grid grid-cols-3 gap-2 text-center">
-            {upvan.stats.slice(0, 3).map((s) => (
-              <div class="flex flex-col-reverse rounded-xl bg-white/10 px-2 py-3">
-                <dt class="text-xs leading-tight text-white/85">{s.label}</dt>
-                <dd class="font-display text-2xl text-gold-200">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <a href={url('/projects/madhav-upvan/')} class="btn-gold mt-5 w-full">View Madhav Upvan</a>
-        </div>
-      </div>
+      <ul class="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/25 pt-6 lg:grid-cols-4" aria-label="Our projects in numbers">
+        {
+          figures.map((f) => (
+            <li>
+              <a href={url(`/projects/${f.slug}/`)} class="group block rounded-lg text-white">
+                <span class="block font-display text-4xl text-gold-200 sm:text-5xl">{f.value}</span>
+                <span class="mt-1 block text-[0.95rem] leading-snug text-white/85 group-hover:text-white group-hover:underline">{f.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
-  </section>
-
-  <!-- STATS -->
-  <section aria-label="Company highlights" class="relative z-10 container-x -mt-10 sm:-mt-12">
-    <dl class="card grid grid-cols-2 divide-ink/10 overflow-hidden lg:grid-cols-4 lg:divide-x">
-      {
-        stats.map((s) => (
-          <div class="grid grid-cols-[auto_1fr] items-center gap-x-4 p-5 sm:p-7">
-            <span class="col-start-1 row-span-2 row-start-1 grid size-12 place-items-center rounded-xl bg-gold-100 text-gold-900" aria-hidden="true"><Icon name={s.icon} class="size-6" aria-hidden="true" /></span>
-            <dt class="col-start-2 row-start-2 text-sm font-medium text-stone">{s.label}</dt>
-            <dd class="col-start-2 row-start-1 font-display text-3xl sm:text-4xl">{s.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
   </section>
 
   <!-- ABOUT INTRO -->
   <section class="section">
     <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-      <div class="relative">
-        <div class="overflow-hidden rounded-2xl shadow-soft">
-          <Image src={entrance} alt="Grand entrance of Madhav Villa gated community on Vidyanagar–Vadtal Road, Anand" widths={[480, 800, 1100]} sizes="(min-width:1024px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover" />
-        </div>
-        <div class="card absolute -right-2 -bottom-8 w-56 p-5 sm:-right-6 sm:w-64">
-          <p class="font-display text-5xl text-gold-800">{SITE.experience}</p>
-          <p class="mt-1 text-sm font-semibold">Years of crafting dream homes in Anand</p>
-        </div>
-      </div>
+      <Image src={entrance} alt="Entrance of the Madhav Villa gated community on Vidyanagar–Vadtal Road, Anand" widths={[480, 800, 1100]} sizes="(min-width:1024px) 50vw, 100vw" class="aspect-[4/3] w-full rounded-lg object-cover" />
       <div>
-        <SectionHeading align="left" title="Craftsmen of dreams, architects of thriving communities" />
-        <div class="mt-6 space-y-4 leading-relaxed text-ink-soft">
-          <p>For over a decade, Madhav Builders has remained steadfast in its commitment to exceeding expectations. Founded by visionary entrepreneur <strong class="text-ink">{SITE.founder}</strong>, we pair meticulous attention to detail with quality materials and innovative designs.</p>
-          <p>We believe a home is more than walls and a roof — it is the foundation of memories. That is why every Madhav community comes with gardens, children’s play areas, senior citizen zones and round-the-clock security.</p>
+        <SectionHeading align="left" title={`Building in Anand for ${SITE.experience} years`} />
+        <div class="mt-6 max-w-[38rem] space-y-4 leading-relaxed text-ink-soft">
+          <p>Madhav Builders was founded by <strong class="text-ink">{SITE.founder}</strong>. Our first community, Madhav Villa, is a gated campus of 38 villas near Jol Bus Stand on Vidyanagar–Vadtal Road, and every home there has been handed over.</p>
+          <p>Each project since follows the same standard: a compound wall and security cabin, landscaped gardens and play areas, wide internal roads, branded fittings and payments linked to construction stages.</p>
         </div>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <dl class="mt-8 grid gap-x-8 sm:grid-cols-2">
           {
             VALUES.map((v) => (
-              <div class="flex gap-4 rounded-2xl border border-ink/5 bg-white p-4">
-                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-ink text-gold-300"><Icon name={v.icon} class="size-5" aria-hidden="true" /></span>
-                <div>
-                  <h3 class="font-sans text-base font-bold">{v.title}</h3>
-                  <p class="mt-1 text-[0.95rem] leading-snug text-stone">{v.text}</p>
-                </div>
+              <div class="border-t border-ink/15 py-4">
+                <dt class="font-semibold text-ink">{v.title}</dt>
+                <dd class="mt-1 text-[0.95rem] leading-snug text-stone">{v.text}</dd>
               </div>
             ))
           }
-        </div>
-        <a href={url('/about/')} class="btn-outline mt-8">More about us</a>
+        </dl>
+        <a href={url('/about/')} class="btn-outline mt-6">About Madhav Builders</a>
       </div>
     </div>
   </section>
@@ -158,7 +115,7 @@ const why = [
   <section class="section bg-white" aria-labelledby="projects-title">
     <div class="container-x">
       <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-        <SectionHeading id="projects-title" align="left" title="Homes, plots & shops in prime locations" intro="From classical villas on Vidyanagar–Vadtal Road to a boutique tower in Manjalpur — discover the Madhav portfolio." />
+        <SectionHeading id="projects-title" align="left" title="Four projects in two cities" intro="Three on Vidyanagar–Vadtal Road in Anand, and one apartment tower in Manjalpur, Vadodara." />
         <a href={url('/projects/')} class="btn-outline shrink-0">All projects</a>
       </div>
       <div class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
@@ -171,15 +128,15 @@ const why = [
   <section class="section relative overflow-hidden">
     <div class="container-x grid items-center gap-12 lg:grid-cols-12">
       <div class="lg:col-span-5">
-        <SectionHeading align="left" title="Your oasis of luxury in Anand" intro="A completed, thriving gated community of 38 elegant 3 & 4 BHK villas near Jol Bus Stand on Vidyanagar–Vadtal Road." />
-        <ul class="mt-8 grid grid-cols-2 gap-3">
+        <SectionHeading align="left" title="Madhav Villa, completed" intro="A gated campus of 3 & 4 BHK villas near Jol Bus Stand, with every home handed over. Walk through it in the 360° tour or download the brochure." />
+        <dl class="mt-8 grid grid-cols-2 gap-x-8">
           {villa.stats.map((s) => (
-            <li class="rounded-2xl bg-white p-4 shadow-soft">
-              <p class="font-display text-3xl text-ink">{s.value}</p>
-              <p class="text-sm font-semibold text-stone">{s.label}</p>
-            </li>
+            <div class="flex flex-col-reverse border-t border-ink/15 py-3">
+              <dt class="text-sm text-stone">{s.label}</dt>
+              <dd class="font-display text-3xl text-ink">{s.value}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={url('/projects/madhav-villa/')} class="btn-dark">Learn more about Madhav Villa</a>
           <a href="http://360.madhavbuilders.com" target="_blank" rel="noopener" class="btn-outline"><Icon name="lucide:rotate-3d" class="size-5" aria-hidden="true" />360° Virtual Tour<span class="sr-only"> (opens in a new tab)</span></a>
@@ -187,17 +144,8 @@ const why = [
         </div>
       </div>
       <div class="grid grid-cols-6 gap-4 lg:col-span-7">
-        <div class="col-span-6 overflow-hidden rounded-2xl shadow-soft sm:col-span-4">
-          <Image src={villa.gallery[1].src} alt={villa.gallery[1].alt} widths={[480, 800]} sizes="(min-width:640px) 40vw, 100vw" class="aspect-square w-full object-cover" />
-        </div>
-        <div class="col-span-6 grid gap-4 sm:col-span-2">
-          <div class="overflow-hidden rounded-xl shadow-soft"><Image src={villa.plans[0].src} alt={villa.plans[0].alt} widths={[400, 600]} sizes="(min-width:640px) 20vw, 100vw" class="aspect-square w-full object-cover" /></div>
-          <div class="bg-gold-gradient flex flex-col justify-center rounded-xl p-5 text-ink">
-            <Icon name="lucide:ruler" class="size-6" aria-hidden="true" />
-            <p class="mt-2 font-display text-2xl">1250 – 1800</p>
-            <p class="text-sm font-semibold">sq.ft. built-up area</p>
-          </div>
-        </div>
+        <Image src={villa.gallery[1].src} alt={villa.gallery[1].alt} widths={[480, 800]} sizes="(min-width:640px) 40vw, 100vw" class="col-span-6 aspect-square w-full rounded-lg object-cover sm:col-span-4" />
+        <Image src={villa.plans[0].src} alt={villa.plans[0].alt} widths={[400, 600]} sizes="(min-width:640px) 20vw, 100vw" class="col-span-6 h-full w-full rounded-lg border border-ink/10 bg-white object-contain p-2 sm:col-span-2" />
       </div>
     </div>
   </section>
@@ -206,17 +154,20 @@ const why = [
   <section class="section relative isolate overflow-hidden bg-ink" aria-labelledby="why-title">
     <Image src={upvanGarden} alt="" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-15" />
     <div class="container-x">
-      <SectionHeading id="why-title" dark title="Ready for a change in your living space?" intro="Every Madhav address is planned for comfort, safety and community — with the same premium specifications across projects." />
-      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          why.map((w, i) => (
-            <div class="group rounded-2xl border border-white/15 bg-white/5 p-7 backdrop-blur transition hover:border-gold-400/50 hover:bg-white/10" style={`transition-delay:${(i % 3) * 100}ms`}>
-              <span class="bg-gold-gradient grid size-12 place-items-center rounded-xl text-ink"><Icon name={w.icon} class="size-6" aria-hidden="true" /></span>
-              <h3 class="mt-5 text-xl text-white">{w.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-white/80">{w.text}</p>
-            </div>
-          ))
-        }
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <SectionHeading id="why-title" align="left" dark title="What every Madhav campus includes" intro="The same standard applies across our projects." />
+        </div>
+        <dl class="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
+          {
+            why.map((w) => (
+              <div class="border-t border-white/20 py-5">
+                <dt class="flex items-center gap-3 font-display text-xl text-white"><Icon name={w.icon} class="size-6 shrink-0 text-gold-300" aria-hidden="true" />{w.title}</dt>
+                <dd class="mt-1 pl-9 text-[0.95rem] leading-relaxed text-white/80">{w.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </div>
   </section>
@@ -224,7 +175,7 @@ const why = [
   <!-- LOCATIONS -->
   <section class="section" aria-labelledby="locations-title">
     <div class="container-x">
-      <SectionHeading id="locations-title" title="Well-connected addresses in Anand & Vadodara" />
+      <SectionHeading id="locations-title" title="Where we build" />
       <div class="mt-12 grid gap-6 lg:grid-cols-2">
         <a href={url('/property-in-anand/')} class="group card relative overflow-hidden p-8">
           <Icon name="lucide:map-pinned" class="absolute -top-4 -right-4 size-40 text-gold-100" aria-hidden="true" />
