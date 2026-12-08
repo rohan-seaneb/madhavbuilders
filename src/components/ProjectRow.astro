@@ -17,7 +17,7 @@ const dot: Record<Status, string> = {
 const fileName = p.brochure.href.split('/').pop();
 ---
 
-<article class="grid items-center gap-6 border-t border-ink/15 py-10 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:gap-12 lg:py-14">
+<article class="grid grid-cols-1 items-center gap-6 border-t border-ink/15 py-10 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:gap-12 lg:py-14">
   <Image
     src={p.hero.src}
     alt={p.hero.alt}
@@ -48,8 +48,8 @@ const fileName = p.brochure.href.split('/').pop();
     </dl>
     <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
       <a href={href} class="btn-dark">View {p.name}</a>
-      <a href={url(p.brochure.href)} download={fileName} type="application/pdf" class="link inline-flex items-center gap-2"><Icon name="lucide:download" class="size-4" aria-hidden="true" />Brochure<span class="sr-only"> for {p.name} (PDF)</span></a>
-      {p.links?.map((l) => <a href={l.href} target="_blank" rel="noopener" class="link inline-flex items-center gap-2"><Icon name={l.icon} class="size-4" aria-hidden="true" />{l.label}<span class="sr-only"> (opens in a new tab)</span></a>)}
+      <a href={url(p.brochure.href)} download={fileName} type="application/pdf" class="link inline-flex min-h-11 items-center gap-2"><Icon name="lucide:download" class="size-4" aria-hidden="true" />Brochure<span class="sr-only"> for {p.name} (PDF)</span></a>
+      {p.links?.map((l) => <a href={l.href} target="_blank" rel="noopener" class="link inline-flex min-h-11 items-center gap-2"><Icon name={l.icon} class="size-4" aria-hidden="true" />{l.label}<span class="sr-only"> (opens in a new tab)</span></a>)}
     </div>
   </div>
 </article>

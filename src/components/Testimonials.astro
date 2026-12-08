@@ -5,7 +5,7 @@ const [lead, ...rest] = TESTIMONIALS;
 ---
 
 <section class="section bg-sand" aria-labelledby="testimonials-title">
-  <div class="container-x grid gap-12 lg:grid-cols-12">
+  <div class="container-x grid grid-cols-1 gap-12 lg:grid-cols-12">
     <div class="lg:col-span-4">
       <SectionHeading id="testimonials-title" align="left" title="What residents say" />
     </div>
@@ -17,7 +17,7 @@ const [lead, ...rest] = TESTIMONIALS;
         </blockquote>
         <figcaption class="mt-5 text-sm"><span class="font-semibold text-ink">{lead.name}</span>, <span class="text-stone">{lead.role}</span></figcaption>
       </figure>
-      <div class="mt-12 grid gap-10 border-t border-ink/15 pt-10 md:grid-cols-2">
+      <div class="mt-12 grid grid-cols-1 gap-10 border-t border-ink/15 pt-10 md:grid-cols-2">
         {
           rest.map((t) => (
             <figure>

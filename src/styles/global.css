@@ -165,6 +165,13 @@
   }
 }
 
+/* Long unbreakable strings (emails, RERA numbers, URLs) wrap instead of widening the page */
+a[href^="mailto:"],
+details.faq summary,
+details.faq p {
+  overflow-wrap: anywhere;
+}
+
 /* ---- Motion: a few purposeful transitions, nothing on scroll ---- */
 
 /* Tap feedback on the call / WhatsApp / site-visit actions */

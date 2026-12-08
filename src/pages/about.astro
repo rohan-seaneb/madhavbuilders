@@ -62,7 +62,7 @@ const aboutSchema = {
   <section class="section bg-white">
     <div class="container-x">
       <SectionHeading title="What we stand for" />
-      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {pillars.map((p, i) => (
           <article class="card p-8" style={`transition-delay:${i * 100}ms`}>
             <span class="bg-peacock-50 grid size-14 place-items-center rounded-2xl text-peacock-800"><Icon name={p.icon} class="size-7" /></span>
@@ -92,7 +92,7 @@ const aboutSchema = {
             <div>
               <h3 class="text-xl">{t.name}</h3>
               <p class="text-sm text-stone">{t.role}, {SITE.name}</p>
-              <a href={`tel:${t.phone}`} class="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-peacock-800"><Icon name="lucide:phone" class="size-3.5" />{t.phoneDisplay}</a>
+              <a href={`tel:${t.phone}`} class="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-peacock-800"><Icon name="lucide:phone" class="size-3.5" />{t.phoneDisplay}</a>
             </div>
           </article>
         ))}
