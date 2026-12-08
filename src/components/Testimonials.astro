@@ -1,35 +1,34 @@
 ---
-import { Icon } from 'astro-icon/components';
 import { TESTIMONIALS } from '../data/site';
 import SectionHeading from './SectionHeading.astro';
+const [lead, ...rest] = TESTIMONIALS;
 ---
 
 <section class="section bg-sand" aria-labelledby="testimonials-title">
-  <div class="container-x">
-    <SectionHeading id="testimonials-title" title="What residents say" />
-    <ul class="snap-row -mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0" tabindex="0" aria-label="Resident testimonials (scrollable)">
-      {
-        TESTIMONIALS.map((t) => (
-          <li class="flex w-[85%] shrink-0 snap-center md:w-auto">
-            <figure class="card flex w-full flex-col p-7">
-              <Icon name="lucide:quote" class="size-9 text-peacock-300" aria-hidden="true" />
-              <div class="mt-3 flex gap-0.5 text-gold-600" role="img" aria-label="Rated 5 out of 5">
-                {Array.from({ length: 5 }).map(() => <Icon name="lucide:star" class="size-4 fill-current" aria-hidden="true" />)}
-              </div>
-              <blockquote class="mt-4 flex-1 text-ink-soft">
+  <div class="container-x grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <SectionHeading id="testimonials-title" align="left" title="What residents say" />
+    </div>
+    <div class="lg:col-span-8">
+      <!-- One quote given room, the others quieter beneath it -->
+      <figure>
+        <blockquote class="font-display text-2xl leading-snug text-ink sm:text-3xl">
+          <p><span class="text-peacock-700" aria-hidden="true">“</span>{lead.quote}<span class="text-peacock-700" aria-hidden="true">”</span></p>
+        </blockquote>
+        <figcaption class="mt-5 text-sm"><span class="font-semibold text-ink">{lead.name}</span>, <span class="text-stone">{lead.role}</span></figcaption>
+      </figure>
+      <div class="mt-12 grid gap-10 border-t border-ink/15 pt-10 md:grid-cols-2">
+        {
+          rest.map((t) => (
+            <figure>
+              <blockquote class="text-ink-soft">
                 <p>“{t.quote}”</p>
               </blockquote>
-              <figcaption class="mt-6 flex items-center gap-3 border-t border-ink/10 pt-5">
-                <span class="grid size-11 place-items-center rounded-full bg-peacock-50 font-display text-lg text-peacock-900" aria-hidden="true">{t.name.charAt(0)}</span>
-                <span>
-                  <span class="block font-semibold">{t.name}</span>
-                  <span class="text-sm text-stone">{t.role}</span>
-                </span>
-              </figcaption>
+              <figcaption class="mt-4 text-sm"><span class="font-semibold text-ink">{t.name}</span>, <span class="text-stone">{t.role}</span></figcaption>
             </figure>
-          </li>
-        ))
-      }
-    </ul>
+          ))
+        }
+      </div>
+    </div>
   </div>
 </section>

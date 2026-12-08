@@ -12,6 +12,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import BrochureButton from '../../components/BrochureButton.astro';
 import { PROJECTS, mapEmbedSrc, type Project } from '../../data/projects';
 import { SITE } from '../../data/site';
+import { url } from '../../lib/url';
 import { breadcrumbSchema, faqSchema, projectSchema } from '../../lib/schema';
 
 export const getStaticPaths = (() => PROJECTS.map((p) => ({ params: { slug: p.slug }, props: { project: p } }))) satisfies GetStaticPaths;
@@ -65,11 +66,14 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
         <span class="mt-2 block font-sans text-lg font-medium text-gold-200 sm:text-2xl">{p.tagline}</span>
       </h1>
       <p class="mt-4 flex max-w-2xl items-start gap-2 text-white/85"><Icon name="lucide:map-pin" class="mt-1 size-4 shrink-0 text-gold-300" aria-hidden="true" />{p.address}</p>
-      <div class="mt-7 flex flex-col flex-wrap gap-3 sm:flex-row">
-        <a href="#enquire" class="btn-gold"><Icon name="lucide:calendar-check" class="size-5" aria-hidden="true" />Book a Site Visit</a>
-        <BrochureButton project={p} variant="ghost" />
-        <a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hello, please share price & availability for ${p.name}.`)}`} target="_blank" rel="noopener" class="btn-ghost"><Icon name="simple-icons:whatsapp" class="size-5" aria-hidden="true" />Get Price on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
-        {p.links?.map((l) => <a href={l.href} target="_blank" rel="noopener" class="btn-ghost"><Icon name={l.icon} class="size-5" aria-hidden="true" />{l.label}<span class="sr-only"> (opens in a new tab)</span></a>)}
+      <!-- One main action; the rest as quieter text links -->
+      <div class="mt-7 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+        <a href="#enquire" class="btn-gold self-start"><Icon name="lucide:calendar-check" class="size-5" aria-hidden="true" />Book a site visit</a>
+        <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-white">
+          <li><a href={url(p.brochure.href)} download={p.brochure.href.split('/').pop()} type="application/pdf" class="inline-flex min-h-11 items-center gap-2 underline decoration-white/40 decoration-2 underline-offset-4 hover:decoration-gold-300"><Icon name="lucide:download" class="size-4 text-gold-300" aria-hidden="true" />Download brochure<span class="sr-only"> (PDF)</span></a></li>
+          <li><a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hello, please share price & availability for ${p.name}.`)}`} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 underline decoration-white/40 decoration-2 underline-offset-4 hover:decoration-gold-300"><Icon name="simple-icons:whatsapp" class="size-4 text-gold-300" aria-hidden="true" />Price on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></li>
+          {p.links?.map((l) => <li><a href={l.href} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 underline decoration-white/40 decoration-2 underline-offset-4 hover:decoration-gold-300"><Icon name={l.icon} class="size-4 text-gold-300" aria-hidden="true" />{l.label}<span class="sr-only"> (opens in a new tab)</span></a></li>)}
+        </ul>
       </div>
     </div>
   </section>
@@ -217,10 +221,10 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
   <section id="amenities" class="section bg-peacock-900" aria-labelledby="amenities-title">
     <div class="container-x">
       <SectionHeading id="amenities-title" dark title="Amenities" />
-      <ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <ul class="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {p.amenities.map((a) => (
-          <li class="flex flex-col gap-3 rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white sm:flex-row sm:items-center sm:p-5">
-            <span class="bg-peacock-50 grid size-11 shrink-0 place-items-center rounded-lg text-peacock-800" aria-hidden="true"><Icon name={a.icon} class="size-5" /></span>
+          <li class="flex items-center gap-4 border-t border-white/20 py-4 text-white">
+            <Icon name={a.icon} class="size-6 shrink-0 text-gold-300" aria-hidden="true" />
             {a.label}
           </li>
         ))}
