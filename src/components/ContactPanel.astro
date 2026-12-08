@@ -38,7 +38,7 @@ const people = [
   </div>
 
   <div class="border-t border-ink/10 bg-cream p-6 sm:p-8">
-    <h3 class="font-sans text-sm font-bold tracking-[0.14em] text-gold-800 uppercase">Or call us</h3>
+    <h3 class="font-sans text-base font-semibold text-gold-800">Or call us directly</h3>
     <ul class="mt-4 grid gap-3">
       {
         people.map((c) => (
@@ -51,7 +51,6 @@ const people = [
                 <span class="block text-lg font-semibold text-ink">{c.display}</span>
                 <span class="block text-sm text-stone">{c.name}</span>
               </span>
-              <Icon name="lucide:arrow-up-right" class="size-5 shrink-0 text-ink-soft" aria-hidden="true" />
             </a>
           </li>
         ))

@@ -48,14 +48,14 @@ const logoH = 64;
     </div>
 
     <nav aria-labelledby="footer-projects" class="lg:col-span-3">
-      <h2 id="footer-projects" class="font-sans text-sm font-bold tracking-[0.14em] text-gold-300 uppercase">Our Projects</h2>
+      <h2 id="footer-projects" class="font-sans text-base font-semibold text-gold-300">Projects</h2>
       <ul class="mt-5 space-y-2">
         {
           PROJECTS.map((p) => (
             <li>
               <a href={url(`/projects/${p.slug}/`)} class="group block rounded-lg py-1.5 hover:text-white">
                 <span class="block font-semibold text-white group-hover:underline">{p.name}</span>
-                <span class="text-sm text-white/75">{p.config} · {p.city}</span>
+                <span class="text-sm text-white/75">{p.config}, {p.city}</span>
               </a>
             </li>
           ))
@@ -64,14 +64,14 @@ const logoH = 64;
     </nav>
 
     <nav aria-labelledby="footer-links" class="lg:col-span-2">
-      <h2 id="footer-links" class="font-sans text-sm font-bold tracking-[0.14em] text-gold-300 uppercase">Useful Links</h2>
+      <h2 id="footer-links" class="font-sans text-base font-semibold text-gold-300">Useful links</h2>
       <ul class="mt-5 space-y-1 text-[0.95rem]">
         {quick.map((q) => <li><a href={url(q.href)} class="inline-block py-1.5 hover:text-white hover:underline">{q.label}</a></li>)}
       </ul>
     </nav>
 
     <div class="lg:col-span-3">
-      <h2 class="font-sans text-sm font-bold tracking-[0.14em] text-gold-300 uppercase">Connect With Us</h2>
+      <h2 class="font-sans text-base font-semibold text-gold-300">Contact</h2>
       <address class="mt-5 space-y-4 text-[0.95rem] not-italic">
         <p class="flex gap-3"><Icon name="lucide:map-pin" class="mt-1 size-4 shrink-0 text-gold-300" aria-hidden="true" /><span>{SITE.address.street}, {SITE.address.locality} {SITE.address.postalCode}, {SITE.address.region}, India</span></p>
         <p class="flex gap-3">

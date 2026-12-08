@@ -314,7 +314,7 @@ export const PROJECTS: Project[] = [
     locality: 'Jol, Vidyanagar–Vadtal Road',
     address: 'Madhav Villa & Arcade, Near Jol Bus Stand, Vidyanagar–Vadtal Road, Jol, Anand, Gujarat 388315',
     postalCode: '388315',
-    config: 'Shops · Restaurant · Banquet / Office',
+    config: 'Shops, restaurant, banquet & office',
     priceNote: 'Price on request',
     seoTitle: 'Commercial Shops for Sale in Anand | Madhav Arcade, Vidyanagar–Vadtal Road',
     seoDescription:

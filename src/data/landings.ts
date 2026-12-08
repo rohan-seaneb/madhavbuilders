@@ -8,7 +8,7 @@ export const PAGES = [
     image: anandImg,
     title: 'Property in Anand – Villas, Duplex, Open Plots & Shops on Vidyanagar–Vadtal Road',
     description: 'Looking for property in Anand? Explore 3 & 4 BHK villas, luxury duplexes, open plots and commercial shops by Madhav Builders near Jol Bus Stand on Vidyanagar–Vadtal Road, Anand 388315.',
-    h1: 'Property in <span class="text-accent">Anand</span>',
+    h1: 'Property in Anand',
     intro: 'Villas, duplexes, open plots and shops on the fast-growing Vidyanagar–Vadtal Road corridor — by Madhav Builders.',
     keywords: ['property in Anand', 'villa in Anand', 'open plots in Anand', 'duplex in Anand', 'shops in Anand', 'Vadtal Road property', 'Jol Anand property', 'builders in Anand'],
     why: [
@@ -34,7 +34,7 @@ export const PAGES = [
     image: vadImg,
     title: 'Flats in Manjalpur, Vadodara – Muktidham Apartments by Madhav Group',
     description: 'New residential flats and shops in Manjalpur, Vadodara at Tulsidham Char Rasta. Muktidham Apartments — RERA-registered single tower with lifts, basement parking & solar power.',
-    h1: 'Property in <span class="text-accent">Vadodara</span>',
+    h1: 'Property in Vadodara',
     intro: 'A boutique, RERA-registered apartment tower with ground-floor shops at Tulsidham Char Rasta, Manjalpur.',
     keywords: ['flats in Manjalpur', 'new projects in Manjalpur', 'property in Vadodara', 'apartments Tulsidham Char Rasta', 'shops in Manjalpur', 'RERA flats Vadodara'],
     why: [

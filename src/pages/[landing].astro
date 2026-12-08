@@ -22,14 +22,14 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: `Property in ${pg.city}`, p
 ---
 
 <Base title={pg.title} description={pg.description} image={pg.image} keywords={pg.keywords} schema={[breadcrumbSchema(crumbs), faqSchema(pg.faqs), itemListSchema(projects.map((p) => ({ name: p.name, path: `/projects/${p.slug}/` })))]}>
-  <PageHero title={pg.h1} eyebrow={`Madhav Builders · ${pg.city}`} intro={pg.intro} image={pg.image} imageAlt={`Madhav Builders project in ${pg.city}`} crumbs={crumbs} />
+  <PageHero title={pg.h1} intro={pg.intro} image={pg.image} imageAlt={`Madhav Builders project in ${pg.city}`} crumbs={crumbs} />
 
   <section class="section">
     <div class="container-x">
-      <SectionHeading eyebrow={`Why ${pg.city}`} title={`Why buy property here?`} />
+      <SectionHeading title={`Why buy property here?`} />
       <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {pg.why.map((w) => (
-          <div class="card p-6" data-reveal>
+          <div class="card p-6">
             <span class="bg-gold-gradient grid size-12 place-items-center rounded-2xl text-ink"><Icon name={w.icon} class="size-6" /></span>
             <h3 class="mt-5 text-xl">{w.title}</h3>
             <p class="mt-2 text-sm text-ink-soft">{w.text}</p>
@@ -41,14 +41,14 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: `Property in ${pg.city}`, p
 
   <section class="section bg-white">
     <div class="container-x">
-      <SectionHeading eyebrow="Available now" title={`Our projects in ${pg.city}`} />
+      <SectionHeading title={`Our projects in ${pg.city}`} />
       <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{projects.map((p) => <ProjectCard project={p} />)}</div>
       <div class="mt-16 grid gap-6 md:grid-cols-3">
         {pg.topics.map((t) => (
-          <a href={url(t.href)} class="group rounded-3xl border border-ink/10 p-6 transition hover:border-gold-400 hover:bg-gold-50" data-reveal>
+          <a href={url(t.href)} class="group rounded-3xl border border-ink/10 p-6 transition hover:border-gold-400 hover:bg-gold-50">
             <h2 class="text-2xl">{t.h}</h2>
             <p class="mt-3 text-sm text-ink-soft">{t.t}</p>
-            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-gold-800">View details <Icon name="lucide:arrow-right" class="size-4 transition group-hover:translate-x-1" /></span>
+            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-gold-800">View details</span>
           </a>
         ))}
       </div>
@@ -58,7 +58,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: `Property in ${pg.city}`, p
   <section class="section">
     <div class="container-x grid gap-12 lg:grid-cols-2">
       <div>
-        <SectionHeading align="left" eyebrow="FAQs" title={`Buying property in ${pg.city}`} />
+        <SectionHeading align="left" title={`Buying property in ${pg.city}`} />
         <div class="mt-8"><FAQ faqs={pg.faqs} /></div>
       </div>
       <div class="lg:pt-16"><ContactPanel /></div>

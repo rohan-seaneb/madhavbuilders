@@ -30,7 +30,7 @@ export const SITE = {
   mapUrl: 'https://maps.app.goo.gl/vdAPnv1MXjmkVuC3A',
   mapEmbedQuery: 'Madhav Villa, Jol, Vidyanagar Vadtal Road, Anand, Gujarat 388315',
   hours: 'Mo-Su 09:30-19:00',
-  hoursDisplay: 'Open all days · 9:30 AM – 7:00 PM',
+  hoursDisplay: 'Open all days, 9:30 AM – 7:00 PM',
   social: {
     facebook: 'https://www.facebook.com/MadhavVillaAnand',
     instagram: 'https://www.instagram.com/MadhavVillaAnand',

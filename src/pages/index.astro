@@ -27,7 +27,7 @@ const stats = [
   { value: SITE.experience, label: 'Years of trust', icon: 'lucide:award' },
   { value: String(PROJECTS.length), label: 'Landmark projects', icon: 'lucide:building-2' },
   { value: `${totalUnits}+`, label: 'Homes, plots & shops', icon: 'lucide:key-round' },
-  { value: '2', label: 'Cities · Anand & Vadodara', icon: 'lucide:map-pinned' },
+  { value: '2', label: 'Cities: Anand & Vadodara', icon: 'lucide:map-pinned' },
 ];
 
 const steps = [
@@ -60,17 +60,14 @@ const why = [
 
     <div class="container-x grid min-h-[calc(100svh-5rem)] items-center gap-10 py-14 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-12 lg:py-20">
       <div class="lg:col-span-7">
-        <p class="eyebrow !text-gold-300">
-          Real Estate Developers · Anand &amp; Vadodara
-        </p>
-        <h1 class="mt-6 text-[2.5rem] leading-[1.08] text-white sm:text-6xl lg:text-[4.25rem]">
+        <h1 class="text-[2.5rem] leading-[1.08] text-white sm:text-6xl lg:text-[4.25rem]">
           Luxury homes, <span class="text-accent">thoughtfully built</span> in Anand
         </h1>
         <p class="mt-6 max-w-xl text-lg text-white/85">
           For over a decade, Madhav Builders has created gated villas, duplexes, open plots and apartments built on quality, integrity and a promise of lasting comfort.
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={url('/projects/')} class="btn-gold">Explore our Projects <Icon name="lucide:arrow-right" class="size-5" aria-hidden="true" /></a>
+          <a href={url('/projects/')} class="btn-gold">Explore our Projects</a>
           <a href={url('/contact/#enquiry')} class="btn-ghost"><Icon name="lucide:calendar-check" class="size-5" aria-hidden="true" /> Book a Site Visit</a>
         </div>
         <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[0.95rem] text-white/85">
@@ -84,7 +81,7 @@ const why = [
       <div class="lg:col-span-5 lg:justify-self-end">
         <div class="w-full max-w-md rounded-2xl border border-white/20 bg-ink/70 p-5 text-white shadow-2xl backdrop-blur-xl">
           <div class="flex items-center justify-between">
-            <h2 class="font-sans text-xs font-bold tracking-[0.16em] text-gold-200 uppercase">Now booking</h2>
+            <h2 class="font-sans text-sm font-semibold text-gold-200">Now booking</h2>
             <StatusBadge status={upvan.status} />
           </div>
           <div class="mt-4 rounded-xl bg-white p-4">
@@ -100,7 +97,7 @@ const why = [
               </div>
             ))}
           </dl>
-          <a href={url('/projects/madhav-upvan/')} class="btn-gold mt-5 w-full">View Madhav Upvan <Icon name="lucide:arrow-up-right" class="size-5" aria-hidden="true" /></a>
+          <a href={url('/projects/madhav-upvan/')} class="btn-gold mt-5 w-full">View Madhav Upvan</a>
         </div>
       </div>
     </div>
@@ -111,7 +108,7 @@ const why = [
     <dl class="card grid grid-cols-2 divide-ink/10 overflow-hidden lg:grid-cols-4 lg:divide-x">
       {
         stats.map((s) => (
-          <div class="grid grid-cols-[auto_1fr] items-center gap-x-4 p-5 sm:p-7" data-reveal>
+          <div class="grid grid-cols-[auto_1fr] items-center gap-x-4 p-5 sm:p-7">
             <span class="col-start-1 row-span-2 row-start-1 grid size-12 place-items-center rounded-xl bg-gold-100 text-gold-900" aria-hidden="true"><Icon name={s.icon} class="size-6" aria-hidden="true" /></span>
             <dt class="col-start-2 row-start-2 text-sm font-medium text-stone">{s.label}</dt>
             <dd class="col-start-2 row-start-1 font-display text-3xl sm:text-4xl">{s.value}</dd>
@@ -124,7 +121,7 @@ const why = [
   <!-- ABOUT INTRO -->
   <section class="section">
     <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-      <div class="relative" data-reveal>
+      <div class="relative">
         <div class="overflow-hidden rounded-2xl shadow-soft">
           <Image src={entrance} alt="Grand entrance of Madhav Villa gated community on Vidyanagar–Vadtal Road, Anand" widths={[480, 800, 1100]} sizes="(min-width:1024px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover" />
         </div>
@@ -134,15 +131,15 @@ const why = [
         </div>
       </div>
       <div>
-        <SectionHeading align="left" eyebrow="Real Estate Development Company" title="Craftsmen of dreams, architects of <span class='text-accent'>thriving communities</span>" />
-        <div class="mt-6 space-y-4 leading-relaxed text-ink-soft" data-reveal>
+        <SectionHeading align="left" title="Craftsmen of dreams, architects of thriving communities" />
+        <div class="mt-6 space-y-4 leading-relaxed text-ink-soft">
           <p>For over a decade, Madhav Builders has remained steadfast in its commitment to exceeding expectations. Founded by visionary entrepreneur <strong class="text-ink">{SITE.founder}</strong>, we pair meticulous attention to detail with quality materials and innovative designs.</p>
           <p>We believe a home is more than walls and a roof — it is the foundation of memories. That is why every Madhav community comes with gardens, children’s play areas, senior citizen zones and round-the-clock security.</p>
         </div>
         <div class="mt-8 grid gap-4 sm:grid-cols-2">
           {
             VALUES.map((v) => (
-              <div class="flex gap-4 rounded-2xl border border-ink/5 bg-white p-4" data-reveal>
+              <div class="flex gap-4 rounded-2xl border border-ink/5 bg-white p-4">
                 <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-ink text-gold-300"><Icon name={v.icon} class="size-5" aria-hidden="true" /></span>
                 <div>
                   <h3 class="font-sans text-base font-bold">{v.title}</h3>
@@ -152,7 +149,7 @@ const why = [
             ))
           }
         </div>
-        <a href={url('/about/')} class="btn-outline mt-8">More about us <Icon name="lucide:arrow-right" class="size-4" /></a>
+        <a href={url('/about/')} class="btn-outline mt-8">More about us</a>
       </div>
     </div>
   </section>
@@ -161,8 +158,8 @@ const why = [
   <section class="section bg-white" aria-labelledby="projects-title">
     <div class="container-x">
       <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-        <SectionHeading id="projects-title" align="left" eyebrow="Our Projects" title="Homes, plots & shops in <span class='text-accent'>prime locations</span>" intro="From classical villas on Vidyanagar–Vadtal Road to a boutique tower in Manjalpur — discover the Madhav portfolio." />
-        <a href={url('/projects/')} class="btn-outline shrink-0">All projects <Icon name="lucide:arrow-right" class="size-4" /></a>
+        <SectionHeading id="projects-title" align="left" title="Homes, plots & shops in prime locations" intro="From classical villas on Vidyanagar–Vadtal Road to a boutique tower in Manjalpur — discover the Madhav portfolio." />
+        <a href={url('/projects/')} class="btn-outline shrink-0">All projects</a>
       </div>
       <div class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {PROJECTS.map((p) => <ProjectCard project={p} />)}
@@ -174,8 +171,8 @@ const why = [
   <section class="section relative overflow-hidden">
     <div class="container-x grid items-center gap-12 lg:grid-cols-12">
       <div class="lg:col-span-5">
-        <SectionHeading align="left" eyebrow="Introducing Madhav Villa" title="Your oasis of luxury in Anand" intro="A completed, thriving gated community of 38 elegant 3 &amp; 4 BHK villas near Jol Bus Stand on Vidyanagar–Vadtal Road." />
-        <ul class="mt-8 grid grid-cols-2 gap-3" data-reveal>
+        <SectionHeading align="left" title="Your oasis of luxury in Anand" intro="A completed, thriving gated community of 38 elegant 3 & 4 BHK villas near Jol Bus Stand on Vidyanagar–Vadtal Road." />
+        <ul class="mt-8 grid grid-cols-2 gap-3">
           {villa.stats.map((s) => (
             <li class="rounded-2xl bg-white p-4 shadow-soft">
               <p class="font-display text-3xl text-ink">{s.value}</p>
@@ -189,7 +186,7 @@ const why = [
           <BrochureButton project={villa} variant="outline" />
         </div>
       </div>
-      <div class="grid grid-cols-6 gap-4 lg:col-span-7" data-reveal>
+      <div class="grid grid-cols-6 gap-4 lg:col-span-7">
         <div class="col-span-6 overflow-hidden rounded-2xl shadow-soft sm:col-span-4">
           <Image src={villa.gallery[1].src} alt={villa.gallery[1].alt} widths={[480, 800]} sizes="(min-width:640px) 40vw, 100vw" class="aspect-square w-full object-cover" />
         </div>
@@ -209,11 +206,11 @@ const why = [
   <section class="section relative isolate overflow-hidden bg-ink" aria-labelledby="why-title">
     <Image src={upvanGarden} alt="" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-15" />
     <div class="container-x">
-      <SectionHeading id="why-title" dark eyebrow="Why Madhav Builders" title="Ready for a change in your living space?" intro="Every Madhav address is planned for comfort, safety and community — with the same premium specifications across projects." />
+      <SectionHeading id="why-title" dark title="Ready for a change in your living space?" intro="Every Madhav address is planned for comfort, safety and community — with the same premium specifications across projects." />
       <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
           why.map((w, i) => (
-            <div class="group rounded-2xl border border-white/15 bg-white/5 p-7 backdrop-blur transition hover:border-gold-400/50 hover:bg-white/10" data-reveal style={`transition-delay:${(i % 3) * 100}ms`}>
+            <div class="group rounded-2xl border border-white/15 bg-white/5 p-7 backdrop-blur transition hover:border-gold-400/50 hover:bg-white/10" style={`transition-delay:${(i % 3) * 100}ms`}>
               <span class="bg-gold-gradient grid size-12 place-items-center rounded-xl text-ink"><Icon name={w.icon} class="size-6" aria-hidden="true" /></span>
               <h3 class="mt-5 text-xl text-white">{w.title}</h3>
               <p class="mt-2 text-sm leading-relaxed text-white/80">{w.text}</p>
@@ -227,27 +224,27 @@ const why = [
   <!-- LOCATIONS -->
   <section class="section" aria-labelledby="locations-title">
     <div class="container-x">
-      <SectionHeading id="locations-title" eyebrow="Prime Locations" title="Well-connected addresses in <span class='text-accent'>Anand & Vadodara</span>" />
+      <SectionHeading id="locations-title" title="Well-connected addresses in Anand & Vadodara" />
       <div class="mt-12 grid gap-6 lg:grid-cols-2">
-        <a href={url('/property-in-anand/')} class="group card relative overflow-hidden p-8" data-reveal>
+        <a href={url('/property-in-anand/')} class="group card relative overflow-hidden p-8">
           <Icon name="lucide:map-pinned" class="absolute -top-4 -right-4 size-40 text-gold-100" aria-hidden="true" />
-          <p class="eyebrow relative">Anand · 388315</p>
+          <p class="eyebrow relative">Anand 388315</p>
           <h3 class="relative mt-3 text-3xl">Vidyanagar–Vadtal Road, Jol</h3>
           <p class="relative mt-3 text-ink-soft">Madhav Villa, Madhav Arcade & Madhav Upvan — between Vallabh Vidyanagar’s education hub and the holy town of Vadtal.</p>
           <ul class="relative mt-5 flex flex-wrap gap-2 text-xs font-semibold">
             {['Jol Bus Stand', 'Vadtal Temple', 'Delhi Public School', 'SPEC College', 'V.V. Nagar'].map((t) => <li class="chip bg-sand">{t}</li>)}
           </ul>
-          <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-800">Property in Anand <Icon name="lucide:arrow-right" class="size-4 transition group-hover:translate-x-1" aria-hidden="true" /></span>
+          <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-800">Property in Anand</span>
         </a>
-        <a href={url('/property-in-vadodara/')} class="group card relative overflow-hidden p-8" data-reveal>
+        <a href={url('/property-in-vadodara/')} class="group card relative overflow-hidden p-8">
           <Icon name="lucide:building" class="absolute -top-4 -right-4 size-40 text-gold-100" aria-hidden="true" />
-          <p class="eyebrow relative">Vadodara · 390011</p>
+          <p class="eyebrow relative">Vadodara 390011</p>
           <h3 class="relative mt-3 text-3xl">Tulsidham Char Rasta, Manjalpur</h3>
           <p class="relative mt-3 text-ink-soft">Muktidham Apartments — a boutique single tower in one of South Vadodara’s most established neighbourhoods.</p>
           <ul class="relative mt-5 flex flex-wrap gap-2 text-xs font-semibold">
             {['EVA Mall', 'Sunshine Global Hospital', 'Bhavan’s School', 'Lalbaug', 'Vrajdham'].map((t) => <li class="chip bg-sand">{t}</li>)}
           </ul>
-          <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-800">Property in Vadodara <Icon name="lucide:arrow-right" class="size-4 transition group-hover:translate-x-1" aria-hidden="true" /></span>
+          <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-800">Property in Vadodara</span>
         </a>
       </div>
     </div>
@@ -256,11 +253,11 @@ const why = [
   <!-- PROCESS -->
   <section class="section bg-white" aria-labelledby="process-title">
     <div class="container-x">
-      <SectionHeading id="process-title" eyebrow="Simple Process" title="From first call to your keys" />
+      <SectionHeading id="process-title" title="From first call to your keys" />
       <ol class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {
           steps.map((s, i) => (
-            <li class="relative text-center" data-reveal style={`transition-delay:${i * 100}ms`}>
+            <li class="relative text-center" style={`transition-delay:${i * 100}ms`}>
               {i < steps.length - 1 && <span class="absolute top-8 left-[calc(50%+3rem)] hidden h-px w-[calc(100%-6rem)] border-t-2 border-dashed border-gold-300 lg:block" />}
               <span class="relative mx-auto grid size-16 place-items-center rounded-full bg-ink text-gold-300 ring-8 ring-gold-50">
                 <Icon name={s.icon} class="size-7" aria-hidden="true" />
@@ -281,10 +278,10 @@ const why = [
   <section class="section" id="enquiry" aria-labelledby="home-faq-title">
     <div class="container-x grid gap-12 lg:grid-cols-2">
       <div>
-        <SectionHeading id="home-faq-title" align="left" eyebrow="FAQs" title="Questions buyers ask us" />
-        <div class="mt-8" data-reveal><FAQ faqs={HOME_FAQ} /></div>
+        <SectionHeading id="home-faq-title" align="left" title="Questions buyers ask us" />
+        <div class="mt-8"><FAQ faqs={HOME_FAQ} /></div>
       </div>
-      <div class="lg:pt-16" data-reveal>
+      <div class="lg:pt-16">
         <ContactPanel />
       </div>
     </div>
