@@ -16,7 +16,7 @@ const href = url(`/projects/${p.slug}/`);
     <div class="absolute top-4 left-4"><StatusBadge status={p.status} /></div>
   </div>
   <div class="flex flex-1 flex-col p-6">
-    <p class="text-sm font-semibold text-peacock-800">{p.category}</p>
+    <p class="text-sm font-semibold text-gold-300">{p.category}</p>
     <H class="mt-2 text-2xl">
       <!-- the whole card is clickable via the stretched link -->
       <a href={href} class="decoration-gold-600 decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-2xl">{p.name}</a>

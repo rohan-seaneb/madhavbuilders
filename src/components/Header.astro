@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import logo from '../assets/brand/madhav-builders-logo.png';
+import logo from '../assets/brand/madhav-builders-logo-light.png';
 import { SITE } from '../data/site';
 import { PROJECTS } from '../data/projects';
 import { url } from '../lib/url';
@@ -28,11 +28,11 @@ const simple = [
 ];
 const linkCls = (active: boolean) =>
   `relative inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition xl:px-4 ${
-    active ? 'font-semibold text-ink after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-peacock-600' : 'text-ink-soft hover:bg-sand hover:text-ink'
+    active ? 'font-semibold text-ink after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-gold-400' : 'text-ink-soft hover:bg-sand hover:text-ink'
   }`;
 ---
 
-<header id="site-header" class="relative z-50 border-b border-ink/10 bg-white">
+<header id="site-header" class="relative z-50 border-b border-ink/10 bg-night">
   <div class="container-x flex h-20 items-center justify-between gap-4 lg:h-24">
     <a href={url('/')} class="-ml-1 shrink-0 rounded-lg p-1" aria-label={`${SITE.name} – Home`}>
       <Image src={logo} alt="" width={logoW} height={logoH} densities={[1, 2]} class="h-14 w-auto sm:h-16 lg:h-[4.5rem]" loading="eager" fetchpriority="high" />
@@ -49,7 +49,7 @@ const linkCls = (active: boolean) =>
           </button>
           <!-- Panel sits right after its button so Tab moves into it -->
           <!-- Desktop mega menu panel -->
-          <div id="mega-projects" class="absolute inset-x-0 top-full hidden border-y border-ink/10 bg-white shadow-xl lg:block" hidden>
+          <div id="mega-projects" class="absolute inset-x-0 top-full hidden border-y border-ink/10 bg-surface shadow-xl lg:block" hidden>
             <div class="container-x grid grid-cols-12 gap-8 py-8">
               {
                 cities.map((c) => (
@@ -83,7 +83,7 @@ const linkCls = (active: boolean) =>
                     {explore.map((e) => (
                       <li>
                         <a href={url(e.href)} class="flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium text-ink hover:bg-sand">
-                          <Icon name={e.icon} class="size-5 text-peacock-800" aria-hidden="true" />{e.label}
+                          <Icon name={e.icon} class="size-5 text-gold-300" aria-hidden="true" />{e.label}
                         </a>
                       </li>
                     ))}
@@ -104,11 +104,11 @@ const linkCls = (active: boolean) =>
 
     <div class="flex items-center gap-2">
       <a href={`tel:${SITE.phone}`} class="hidden min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-ink hover:bg-sand sm:inline-flex" aria-label={`Call ${SITE.phoneDisplay}`}>
-        <span class="grid size-9 place-items-center rounded-full bg-peacock-50 text-peacock-800"><Icon name="lucide:phone" class="size-4" aria-hidden="true" /></span>
+        <span class="grid size-9 place-items-center rounded-full bg-white/8 text-gold-300"><Icon name="lucide:phone" class="size-4" aria-hidden="true" /></span>
         <span class="hidden xl:inline">{SITE.phoneDisplay}</span>
       </a>
       <a href={url('/contact/')} class="btn-gold hidden !min-h-11 !px-5 !py-2 whitespace-nowrap md:inline-flex">Book a site visit</a>
-      <button id="menu-toggle" type="button" class="grid size-12 place-items-center rounded-xl border border-ink/25 bg-white lg:hidden" aria-controls="mobile-menu" aria-expanded="false">
+      <button id="menu-toggle" type="button" class="grid size-12 place-items-center rounded-xl border border-ink/25 bg-surface lg:hidden" aria-controls="mobile-menu" aria-expanded="false">
         <span class="sr-only" data-label>Open menu</span>
         <Icon name="lucide:menu" class="size-6" data-open aria-hidden="true" />
         <Icon name="lucide:x" class="hidden size-6" data-close aria-hidden="true" />
@@ -118,18 +118,18 @@ const linkCls = (active: boolean) =>
 
 
   <!-- Mobile menu -->
-  <div id="mobile-menu" class="border-t border-ink/10 bg-white lg:hidden" hidden>
+  <div id="mobile-menu" class="border-t border-ink/10 bg-surface lg:hidden" hidden>
     <nav aria-label="Main (mobile)" class="container-x py-4">
       <ul class="grid gap-1">
-        <li><a href={url('/')} aria-current={section === 'home' ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-xl px-4 text-base font-semibold', section === 'home' ? 'bg-peacock-50' : 'hover:bg-sand']}>Home</a></li>
+        <li><a href={url('/')} aria-current={section === 'home' ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-xl px-4 text-base font-semibold', section === 'home' ? 'bg-white/8' : 'hover:bg-sand']}>Home</a></li>
         <li>
-          <button type="button" class:list={['flex min-h-12 w-full items-center justify-between rounded-xl px-4 text-base font-semibold', section === 'projects' ? 'bg-peacock-50' : 'hover:bg-sand']} aria-expanded="false" aria-controls="m-projects" data-acc>
+          <button type="button" class:list={['flex min-h-12 w-full items-center justify-between rounded-xl px-4 text-base font-semibold', section === 'projects' ? 'bg-white/8' : 'hover:bg-sand']} aria-expanded="false" aria-controls="m-projects" data-acc>
             Projects <Icon name="lucide:chevron-down" class="size-5 transition-transform" aria-hidden="true" data-chevron />
           </button>
           <div id="m-projects" class="px-2 pb-2" hidden>
             {cities.map((c) => (
               <div class="mt-3">
-                <p class="px-2 text-sm font-semibold text-peacock-800">{c.city}</p>
+                <p class="px-2 text-sm font-semibold text-gold-300">{c.city}</p>
                 <ul class="mt-1 grid gap-1">
                   {c.items.map((p) => (
                     <li>
@@ -143,11 +143,11 @@ const linkCls = (active: boolean) =>
               </div>
             ))}
             <ul class="mt-3 grid gap-1 border-t border-ink/10 pt-3">
-              {explore.map((e) => <li><a href={url(e.href)} class="flex min-h-11 items-center gap-3 rounded-xl px-2 font-medium hover:bg-sand"><Icon name={e.icon} class="size-5 text-peacock-800" aria-hidden="true" />{e.label}</a></li>)}
+              {explore.map((e) => <li><a href={url(e.href)} class="flex min-h-11 items-center gap-3 rounded-xl px-2 font-medium hover:bg-sand"><Icon name={e.icon} class="size-5 text-gold-300" aria-hidden="true" />{e.label}</a></li>)}
             </ul>
           </div>
         </li>
-        {simple.map((s) => <li><a href={url(s.href)} aria-current={section === s.key ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-xl px-4 text-base font-semibold', section === s.key ? 'bg-peacock-50' : 'hover:bg-sand']}>{s.label}</a></li>)}
+        {simple.map((s) => <li><a href={url(s.href)} aria-current={section === s.key ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-xl px-4 text-base font-semibold', section === s.key ? 'bg-white/8' : 'hover:bg-sand']}>{s.label}</a></li>)}
       </ul>
       <div class="mt-4 grid grid-cols-2 gap-3">
         <a href={`tel:${SITE.phone}`} class="btn-outline"><Icon name="lucide:phone" class="size-4" aria-hidden="true" /> Call us</a>

@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Base from '../layouts/Base.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import ProjectRow from '../components/ProjectRow.astro';
+import ProjectChapter from '../components/ProjectChapter.astro';
 import Testimonials from '../components/Testimonials.astro';
 import FAQ from '../components/FAQ.astro';
 import CTABand from '../components/CTABand.astro';
@@ -53,13 +53,13 @@ const why = [
   schema={[faqSchema(HOME_FAQ), itemListSchema(PROJECTS.map((p) => ({ name: p.name, path: `/projects/${p.slug}/` })))]}
 >
   <!-- HERO: the finished villas, stated as fact, with every project's real numbers -->
-  <section class="relative isolate overflow-hidden bg-ink">
-    <Image src={heroImg} alt="" widths={[640, 960, 1280, 1600, 2000]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover object-[60%_center]" loading="eager" fetchpriority="high" />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/20 lg:via-ink/45 lg:to-transparent"></div>
-    <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/80 via-ink/30 to-transparent lg:block"></div>
+  <section class="relative isolate overflow-hidden bg-night">
+    <Image src={heroImg} alt="" widths={[640, 960, 1280, 1600, 2000]} sizes="100vw" class="hero-photo absolute inset-0 -z-10 size-full object-cover object-[60%_center]" loading="eager" fetchpriority="high" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/70 to-night/20 lg:via-night/45 lg:to-transparent"></div>
+    <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-night/80 via-night/30 to-transparent lg:block"></div>
 
     <div class="container-x flex min-h-[calc(100svh-5rem)] flex-col justify-end pt-24 pb-8 lg:min-h-[calc(100svh-6rem)] lg:pb-10">
-      <h1 class="max-w-4xl text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">
+      <h1 class="max-w-5xl text-[2.5rem] leading-[1.04] text-white sm:text-6xl lg:text-7xl">
         {villa.stats[0].value} villas handed over in Anand. Madhav Upvan is now booking.
       </h1>
       <p class="mt-6 max-w-2xl text-lg text-white/90">
@@ -75,7 +75,7 @@ const why = [
           figures.map((f) => (
             <li>
               <a href={url(`/projects/${f.slug}/`)} class="group block rounded-lg text-white">
-                <span class="block font-display text-4xl text-gold-200 sm:text-5xl">{f.value}</span>
+                <span class="block font-display text-4xl text-gold-300 sm:text-5xl">{f.value}</span>
                 <span class="mt-1 block text-sm leading-snug text-white/85 group-hover:text-white group-hover:underline">{f.label}</span>
               </a>
             </li>
@@ -85,47 +85,44 @@ const why = [
     </div>
   </section>
 
-  <!-- ABOUT INTRO -->
+  <!-- ABOUT INTRO: words only, the photographs come next -->
   <section class="section">
-    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-      <Image src={entrance} alt="Entrance of the Madhav Villa gated community on Vidyanagar–Vadtal Road, Anand" widths={[480, 800, 1100]} sizes="(min-width:1024px) 50vw, 100vw" class="aspect-[4/3] w-full rounded-lg object-cover" />
-      <div>
-        <SectionHeading align="left" title={`Building in Anand for ${SITE.experience} years`} />
-        <div class="mt-6 max-w-[38rem] space-y-4 leading-relaxed text-ink-soft">
-          <p>Madhav Builders was founded by <strong class="text-ink">{SITE.founder}</strong>. Our first community, Madhav Villa, is a gated campus of 38 villas near Jol Bus Stand on Vidyanagar–Vadtal Road, and every home there has been handed over.</p>
+    <div class="container-x grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
+        <h2 class="text-4xl leading-[1.08] sm:text-5xl">Building in Anand for {SITE.experience} years</h2>
+        <div class="mt-8 max-w-[38rem] space-y-4 text-lg leading-relaxed text-ink-soft">
+          <p>Madhav Builders was founded by <strong class="font-semibold text-ink">{SITE.founder}</strong>. Our first community, Madhav Villa, is a gated campus of 38 villas near Jol Bus Stand on Vidyanagar–Vadtal Road, and every home there has been handed over.</p>
           <p>Each project since follows the same standard: a compound wall and security cabin, landscaped gardens and play areas, wide internal roads, branded fittings and payments linked to construction stages.</p>
         </div>
-        <dl class="mt-8 grid gap-x-8 sm:grid-cols-2">
-          {
-            VALUES.map((v) => (
-              <div class="border-t border-ink/15 py-4">
-                <dt class="font-semibold text-ink">{v.title}</dt>
-                <dd class="mt-1 text-sm leading-snug text-stone">{v.text}</dd>
-              </div>
-            ))
-          }
-        </dl>
-        <a href={url('/about/')} class="btn-outline mt-6">About Madhav Builders</a>
+        <a href={url('/about/')} class="btn-outline mt-8">About Madhav Builders</a>
       </div>
+      <dl class="grid grid-cols-1 content-start gap-x-10 sm:grid-cols-2 lg:col-span-6 lg:pt-3">
+        {
+          VALUES.map((v) => (
+            <div class="border-t border-ink/15 py-5">
+              <dt class="font-display text-xl text-ink">{v.title}</dt>
+              <dd class="mt-2 text-sm leading-relaxed text-stone">{v.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section class="section bg-white" aria-labelledby="projects-title">
-    <div class="container-x">
-      <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-        <SectionHeading id="projects-title" align="left" title="Four projects in two cities" intro="Three on Vidyanagar–Vadtal Road in Anand, and one apartment tower in Manjalpur, Vadodara." />
-        <a href={url('/projects/')} class="btn-outline shrink-0">All projects</a>
-      </div>
-      <div class="mt-12 lg:mt-16">
-        {[upvan, villa, arcade, mukti].map((p, i) => <ProjectRow project={p} flip={i % 2 === 1} image={p === villa ? p.gallery[1] : undefined} />)}
-      </div>
+  <!-- PROJECTS: one full-width evening photograph per project -->
+  <section aria-labelledby="projects-title">
+    <div class="container-x flex flex-col items-start justify-between gap-6 pt-16 pb-12 sm:pt-20 md:flex-row md:items-end">
+      <SectionHeading id="projects-title" align="left" title="Four projects in two cities" intro="Three on Vidyanagar–Vadtal Road in Anand, and one apartment tower in Manjalpur, Vadodara." />
+      <a href={url('/projects/')} class="btn-outline shrink-0">All projects</a>
     </div>
+    <ProjectChapter project={upvan} />
+    <ProjectChapter project={villa} image={{ src: entrance, alt: 'Entrance of the Madhav Villa gated community on Vidyanagar–Vadtal Road, Anand' }} />
+    <ProjectChapter project={arcade} position="center 40%" />
+    <ProjectChapter project={mukti} position="center 35%" />
   </section>
 
   <!-- WHY CHOOSE -->
-  <section class="section relative isolate overflow-hidden bg-peacock-900" aria-labelledby="why-title">
-    <Image src={upvanGarden} alt="" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-15" />
+  <section class="section bg-surface" aria-labelledby="why-title">
     <div class="container-x">
       <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div class="lg:col-span-4">
@@ -170,10 +167,10 @@ const why = [
             {
               [villa, arcade, upvan].map((p) => (
                 <li>
-                  <a href={url(`/projects/${p.slug}/`)} class="group block rounded-lg border border-ink/15 bg-white p-4 transition-colors hover:border-peacock-700">
+                  <a href={url(`/projects/${p.slug}/`)} class="group block rounded-lg border border-ink/15 bg-surface p-4 transition-colors hover:border-gold-300">
                     <span class="block font-display text-xl text-ink group-hover:underline">{p.name}</span>
                     <span class="mt-1 block text-sm text-stone">{p.config}</span>
-                    <span class="mt-2 block text-sm font-semibold text-peacock-800">{p.status}</span>
+                    <span class="mt-2 block text-sm font-semibold text-gold-300">{p.status}</span>
                   </a>
                 </li>
               ))
@@ -194,10 +191,10 @@ const why = [
           <h3 class="mt-1 text-2xl sm:text-3xl">Manjalpur</h3>
           <p class="mt-1 text-sm text-stone">Near Tulsidham Char Rasta</p>
         </div>
-        <a href={url(`/projects/${mukti.slug}/`)} class="group block rounded-lg border border-ink/15 bg-white p-4 transition-colors hover:border-peacock-700 lg:col-span-4">
+        <a href={url(`/projects/${mukti.slug}/`)} class="group block rounded-lg border border-ink/15 bg-surface p-4 transition-colors hover:border-gold-300 lg:col-span-4">
           <span class="block font-display text-xl text-ink group-hover:underline">{mukti.name}</span>
           <span class="mt-1 block text-sm text-stone">{mukti.config}</span>
-          <span class="mt-2 block text-sm font-semibold text-peacock-800">{mukti.status}</span>
+          <span class="mt-2 block text-sm font-semibold text-gold-300">{mukti.status}</span>
         </a>
         <p class="flex flex-wrap gap-x-6 text-sm lg:col-span-4 lg:justify-end">
           <a href={url('/property-in-anand/')} class="link inline-flex min-h-11 items-center">Property in Anand</a>
@@ -208,14 +205,14 @@ const why = [
   </section>
 
   <!-- PROCESS -->
-  <section class="section bg-white" aria-labelledby="process-title">
+  <section class="section" aria-labelledby="process-title">
     <div class="container-x">
       <SectionHeading id="process-title" align="left" title="From first call to your keys" />
       <ol class="mt-12 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
         {
           steps.map((s, i) => (
-            <li class="border-t-2 border-peacock-700 pt-4 pb-8">
-              <span class="block font-display text-6xl leading-none text-peacock-700" aria-hidden="true">{i + 1}</span>
+            <li class="border-t border-gold-300/50 pt-5 pb-8">
+              <span class="block font-display text-6xl leading-none text-gold-300" aria-hidden="true">{i + 1}</span>
               <h3 class="mt-4 text-xl">{s.title}</h3>
               <p class="mt-2 max-w-64 text-sm text-stone">{s.text}</p>
             </li>
@@ -240,5 +237,5 @@ const why = [
     </div>
   </section>
 
-  <CTABand />
+  <CTABand image={upvanGarden} />
 </Base>

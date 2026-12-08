@@ -44,10 +44,10 @@ const sites = [
       <div class="space-y-4 lg:col-span-5">
         {cards.map((c) => (
           <div class="card flex gap-4 p-6">
-            <span class="bg-peacock-50 grid size-12 shrink-0 place-items-center rounded-2xl text-peacock-800"><Icon name={c.icon} class="size-6" /></span>
+            <span class="bg-white/8 grid size-12 shrink-0 place-items-center rounded-2xl text-gold-300"><Icon name={c.icon} class="size-6" /></span>
             <div>
               <h2 class="font-sans text-lg font-bold">{c.title}</h2>
-              {c.lines.map((l, i) => (i === 0 && c.href ? <a href={c.href} class="inline-flex min-h-11 items-center font-semibold text-peacock-800 hover:underline">{l}</a> : <p class="text-sm text-ink-soft">{l}</p>))}
+              {c.lines.map((l, i) => (i === 0 && c.href ? <a href={c.href} class="inline-flex min-h-11 items-center font-semibold text-gold-300 hover:underline">{l}</a> : <p class="text-sm text-ink-soft">{l}</p>))}
             </div>
           </div>
         ))}
@@ -58,7 +58,7 @@ const sites = [
     </div>
   </section>
 
-  <section class="section bg-white pt-0 sm:pt-0 lg:pt-0">
+  <section class="section bg-surface pt-0 sm:pt-0 lg:pt-0">
     <div class="container-x grid gap-6 pt-16 md:grid-cols-2 lg:grid-cols-3">
       {sites.map((s) => (
         <article class="card overflow-hidden">
@@ -68,7 +68,7 @@ const sites = [
               <h2 class="text-xl">{s.name}</h2>
               <p class="mt-1 text-sm text-ink-soft">{s.address}</p>
             </div>
-            <a href={s.link} target="_blank" rel="noopener" class="grid size-11 shrink-0 place-items-center rounded-full bg-peacock-800 text-white" aria-label={`Directions to ${s.name}`}><Icon name="lucide:navigation" class="size-5" /></a>
+            <a href={s.link} target="_blank" rel="noopener" class="grid size-11 shrink-0 place-items-center rounded-full border border-gold-300/50 text-gold-300 hover:border-gold-300" aria-label={`Directions to ${s.name}`}><Icon name="lucide:navigation" class="size-5" /></a>
           </div>
         </article>
       ))}

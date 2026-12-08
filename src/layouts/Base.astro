@@ -76,7 +76,7 @@ const jsonLd = [organizationSchema(logoUrl, ogUrl), websiteSchema(), ...schema];
     {jsonLd.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body class="flex min-h-dvh flex-col pb-16 md:pb-0">
-    <a href="#main" class="sr-only z-[100] rounded-full bg-ink px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <a href="#main" class="sr-only z-[100] rounded-full bg-night px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
     <Header />
     <main id="main" class="flex-1">
       <slot />

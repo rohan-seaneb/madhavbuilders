@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import logo from '../assets/brand/madhav-builders-logo.png';
+import logo from '../assets/brand/madhav-builders-logo-light.png';
 import { SITE } from '../data/site';
 import { PROJECTS } from '../data/projects';
 import { url } from '../lib/url';
@@ -25,12 +25,10 @@ const social = [
 const logoH = 64;
 ---
 
-<footer class="on-dark bg-peacock-900 text-white/80">
+<footer class="on-dark border-t border-ink/10 bg-night text-white/80">
   <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
     <div class="lg:col-span-4">
-      <div class="inline-flex rounded-xl bg-white px-4 py-3">
-        <Image src={logo} alt={SITE.name} width={Math.round((logoH * logo.width) / logo.height)} height={logoH} densities={[1, 2]} class="h-16 w-auto" />
-      </div>
+      <Image src={logo} alt={SITE.name} width={Math.round((logoH * logo.width) / logo.height)} height={logoH} densities={[1, 2]} class="h-16 w-auto" />
       <p class="mt-6 max-w-sm text-sm leading-relaxed">
         Gated villas, duplexes, open plots and shops on the Vidyanagar–Vadtal Road in Anand, and apartments in Manjalpur, Vadodara. Building in Anand for {SITE.experience} years.
       </p>
@@ -38,7 +36,7 @@ const logoH = 64;
         {
           social.map((s) => (
             <li>
-              <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} class="grid size-11 place-items-center rounded-full border border-white/30 transition hover:border-peacock-200 hover:bg-gold-300 hover:text-ink">
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} class="grid size-11 place-items-center rounded-full border border-white/30 transition hover:border-gold-300 hover:bg-gold-300 hover:text-ink">
                 <Icon name={s.icon} class="size-5" aria-hidden="true" />
               </a>
             </li>

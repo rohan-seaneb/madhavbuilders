@@ -1,14 +1,12 @@
 @import 'tailwindcss';
 
 /*
-  Design tokens. Roles:
-  - Gold (from the logo's "M"): buttons, the logo and the hero accent only.
-  - Peacock (from the feather in the logo, Madhav's emblem): dark sections, links, labels, icons.
-  - Ink: text. Limewash: page background.
-  All text/background pairs below meet WCAG 2.2 AA contrast:
-  ink #1c1a17 on limewash ≈ 16:1      stone #5f5951 on limewash/peacock-50 ≈ 6.3:1
-  peacock-800 #124649 on white ≈ 10:1  peacock-700 #175759 on white ≈ 8:1
-  white/75 on peacock-900 ≈ 8:1        gold-300 #f0c962 on peacock-900 ≈ 8.5:1
+  "Evening photographs" theme. The site is the colour of the project renders at dusk:
+  - Night (deep peacock) grounds; surfaces one step lighter.
+  - Ivory text ("ink"), mist for secondary text ("stone").
+  - Gold (the logo's "M") for the main button and small labels only.
+  Pairs meet WCAG 2.2 AA: ivory on night ≈ 15:1, stone on surface ≈ 7:1, gold-300 on night ≈ 10:1,
+  night text on gold buttons ≈ 9:1.
 */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -49,17 +47,19 @@
   --color-gold-800: #7a4810;
   --color-gold-900: #5e3810;
 
-  --color-ink: #1c1a17;
-  --color-ink-soft: #3d3934;
-  --color-stone: #5f5951;
-  --color-cream: #f7f7f4; /* limewash */
-  --color-sand: #eef6f5; /* = peacock-50, tinted sections */
+  --color-ink: #f2eee5; /* ivory text */
+  --color-ink-soft: #d2dad8;
+  --color-stone: #a9b7b4; /* mist: secondary text */
+  --color-night: #061718; /* deepest: header, footer, photo scrims */
+  --color-cream: #0a2223; /* page ground */
+  --color-surface: #0f2c2d; /* raised panels */
+  --color-sand: #133536; /* tinted bands */
   --color-wa: #0b7a5f; /* accessible WhatsApp green: white text ≈ 5.6:1 */
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --shadow-soft: 0 1px 2px rgb(28 26 23 / 0.04), 0 12px 32px -12px rgb(28 26 23 / 0.16);
-  --shadow-glow: 0 10px 30px -10px rgb(184 116 16 / 0.45);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.2), 0 16px 40px -16px rgb(0 0 0 / 0.5);
+  --shadow-glow: 0 10px 30px -12px rgb(232 181 62 / 0.35);
 }
 
 @utility bg-gold-gradient {
@@ -87,20 +87,21 @@
     text-wrap: pretty;
   }
   ::selection {
-    @apply bg-gold-200 text-ink;
+    @apply bg-gold-300 text-night;
   }
-  /* Highly visible focus indicator that works on light and dark backgrounds */
+  /* Highly visible focus indicator: gold ring with a dark gap, readable on photos and dark grounds */
   :focus-visible {
-    outline: 3px solid #1c1a17;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 6px #f0c962;
-    border-radius: 0.5rem;
+    outline: 3px solid #f0c962;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #061718;
+    border-radius: 0.375rem;
   }
-  .bg-ink :focus-visible,
-  .bg-peacock-900 :focus-visible,
-  .on-dark :focus-visible {
-    outline-color: #f0c962;
-    box-shadow: 0 0 0 6px #1c1a17;
+  /* On the gold button the ring sits outside it in ivory so it shows against the gold */
+  .btn-gold:focus-visible {
+    outline-color: #f2eee5;
+  }
+  html {
+    color-scheme: dark;
   }
   [hidden] {
     display: none !important;
@@ -114,32 +115,29 @@
   .section {
     @apply py-16 sm:py-20 lg:py-24;
   }
+  /* Two button styles: gold (the one main action) and an ivory outline for everything else */
   .btn-gold {
-    @apply btn bg-gold-gradient text-ink shadow-glow hover:brightness-[1.04];
+    @apply btn bg-gold-gradient text-night shadow-glow hover:brightness-[1.05];
   }
-  .btn-dark {
-    @apply btn bg-ink text-white hover:bg-ink-soft;
-  }
+  .btn-outline,
+  .btn-dark,
   .btn-ghost {
-    @apply btn border border-white/50 bg-ink/30 text-white backdrop-blur hover:bg-ink/50;
-  }
-  .btn-outline {
-    @apply btn border border-ink/20 bg-white text-ink hover:border-ink;
+    @apply btn border border-ink/45 bg-night/30 text-ink backdrop-blur-sm hover:border-ink hover:bg-ink/10;
   }
   .btn-wa {
     @apply btn bg-wa text-white hover:brightness-110;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-sm font-semibold text-peacock-700;
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-gold-300;
   }
   .card {
-    @apply rounded-xl border border-ink/12 bg-white;
+    @apply rounded-xl border border-ink/12 bg-surface;
   }
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
   }
   .link {
-    @apply font-semibold text-peacock-800 underline decoration-peacock-300 decoration-2 underline-offset-4 hover:decoration-peacock-800;
+    @apply font-semibold text-gold-300 underline decoration-gold-300/40 decoration-2 underline-offset-4 hover:decoration-gold-300;
   }
   .prose-mb p {
     @apply mb-4 text-ink-soft;
@@ -151,7 +149,7 @@
     @apply mb-4 list-disc space-y-1 pl-5 text-ink-soft;
   }
   .field {
-    @apply block h-12 w-full min-w-0 rounded-xl border border-ink/55 bg-white px-4 text-base leading-normal text-ink shadow-[inset_0_1px_2px_rgb(28_26_23/0.06)] transition-colors placeholder:text-stone hover:border-ink/80 focus:border-ink;
+    @apply block h-12 w-full min-w-0 rounded-xl border border-ink/40 bg-surface px-4 text-base leading-normal text-ink transition-colors placeholder:text-stone hover:border-ink/70 focus:border-ink;
   }
   .field-select {
     @apply cursor-pointer appearance-none truncate pr-12;
@@ -160,7 +158,7 @@
     @apply h-auto min-h-32 resize-y py-3;
   }
   .field[aria-invalid='true'] {
-    @apply border-red-700 bg-red-50;
+    @apply border-red-400;
   }
 }
 
@@ -257,7 +255,7 @@ details.faq[open]::details-content {
 /* Horizontal snap scroller (keyboard focusable via tabindex) */
 .snap-row {
   scrollbar-width: thin;
-  scrollbar-color: #acd4d1 transparent;
+  scrollbar-color: #4f9f9c transparent;
 }
 
 .no-scrollbar {
@@ -280,7 +278,7 @@ details.faq[open]::details-content {
   bottom: 0;
   width: 4px;
   border-radius: 2px;
-  background: linear-gradient(to bottom, transparent, var(--color-peacock-700) 4%, var(--color-peacock-700) 96%, transparent);
+  background: linear-gradient(to bottom, transparent, rgb(240 201 98 / 0.55) 4%, rgb(240 201 98 / 0.55) 96%, transparent);
 }
 .route-stop {
   position: relative;
@@ -293,7 +291,7 @@ details.faq[open]::details-content {
   width: 26px;
   height: 26px;
   border-radius: 9999px;
-  border: 4px solid var(--color-peacock-700);
+  border: 4px solid var(--color-gold-300);
   background: var(--color-cream);
 }
 .route-dot--main {
@@ -302,7 +300,7 @@ details.faq[open]::details-content {
   width: 36px;
   height: 36px;
   border-width: 5px;
-  border-color: var(--color-peacock-800);
+  border-color: var(--color-night);
   background: var(--color-gold-400);
   box-shadow: 0 0 0 6px var(--color-cream);
 }
@@ -314,7 +312,7 @@ details.faq[open]::details-content {
     bottom: auto;
     width: auto;
     height: 4px;
-    background: linear-gradient(to right, transparent, var(--color-peacock-700) 3%, var(--color-peacock-700) 97%, transparent);
+    background: linear-gradient(to right, transparent, rgb(240 201 98 / 0.55) 3%, rgb(240 201 98 / 0.55) 97%, transparent);
   }
   .route-stop {
     padding-left: 0;
@@ -332,4 +330,13 @@ details.faq[open]::details-content {
     left: auto;
     right: 0;
   }
+}
+
+/* The one load moment: the hero photograph settles into place, like a camera finding focus */
+@keyframes hero-settle {
+  from { scale: 1.06; }
+  to { scale: 1; }
+}
+.hero-photo {
+  animation: hero-settle 1800ms var(--ease-out) both;
 }

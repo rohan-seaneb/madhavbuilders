@@ -23,7 +23,7 @@ const people = [
 <section class="card overflow-hidden" aria-labelledby={`${uid}-title`}>
   <div class="p-6 sm:p-8">
     <div class="flex items-center gap-3">
-      <span class="bg-peacock-50 grid size-12 shrink-0 place-items-center rounded-xl text-peacock-800" aria-hidden="true"><Icon name="lucide:calendar-heart" class="size-6" /></span>
+      <span class="bg-white/8 grid size-12 shrink-0 place-items-center rounded-xl text-gold-300" aria-hidden="true"><Icon name="lucide:calendar-heart" class="size-6" /></span>
       <div>
         <h2 id={`${uid}-title`} class="text-2xl">{title}</h2>
         <p class="text-sm text-stone">Call or message us directly. We answer the same day.</p>
@@ -38,13 +38,13 @@ const people = [
   </div>
 
   <div class="border-t border-ink/10 bg-cream p-6 sm:p-8">
-    <h3 class="font-sans text-base font-semibold text-peacock-800">Or call us directly</h3>
+    <h3 class="font-sans text-base font-semibold text-gold-300">Or call us directly</h3>
     <ul class="mt-4 grid gap-3">
       {
         people.map((c) => (
           <li>
-            <a href={`tel:${c.phone}`} class="tap-row group flex min-h-14 items-center gap-4 rounded-xl border border-ink/15 bg-white px-4 py-2 hover:border-peacock-700">
-              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-peacock-800 text-white group-hover:bg-peacock-700" aria-hidden="true">
+            <a href={`tel:${c.phone}`} class="tap-row group flex min-h-14 items-center gap-4 rounded-xl border border-ink/15 bg-surface px-4 py-2 hover:border-gold-300">
+              <span class="grid size-10 shrink-0 place-items-center rounded-full border border-gold-300/50 text-gold-300 group-hover:border-gold-300" aria-hidden="true">
                 <Icon name="lucide:phone" class="size-5" />
               </span>
               <span class="min-w-0 flex-1">

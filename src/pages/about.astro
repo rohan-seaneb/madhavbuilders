@@ -59,13 +59,13 @@ const aboutSchema = {
     </div>
   </section>
 
-  <section class="section bg-white">
+  <section class="section bg-surface">
     <div class="container-x">
       <SectionHeading title="What we stand for" />
       <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {pillars.map((p, i) => (
           <article class="card p-8" style={`transition-delay:${i * 100}ms`}>
-            <span class="bg-peacock-50 grid size-14 place-items-center rounded-2xl text-peacock-800"><Icon name={p.icon} class="size-7" /></span>
+            <span class="bg-white/8 grid size-14 place-items-center rounded-2xl text-gold-300"><Icon name={p.icon} class="size-7" /></span>
             <h3 class="mt-6 text-2xl">{p.title}</h3>
             <p class="mt-3 leading-relaxed text-ink-soft">{p.text}</p>
           </article>
@@ -74,7 +74,7 @@ const aboutSchema = {
       <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {VALUES.map((v) => (
           <div class="flex items-start gap-3 rounded-2xl bg-cream p-5">
-            <Icon name={v.icon} class="size-6 shrink-0 text-peacock-700" />
+            <Icon name={v.icon} class="size-6 shrink-0 text-gold-300" />
             <div><h3 class="font-sans text-base font-bold">{v.title}</h3><p class="mt-1 text-sm text-stone">{v.text}</p></div>
           </div>
         ))}
@@ -88,11 +88,11 @@ const aboutSchema = {
       <div class="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2">
         {SITE.team.map((t) => (
           <article class="card flex items-center gap-5 p-6">
-            <span class="bg-peacock-50 grid size-16 shrink-0 place-items-center rounded-full font-display text-2xl font-bold text-peacock-800">{t.name.split(' ').map((n) => n[0]).join('')}</span>
+            <span class="bg-white/8 grid size-16 shrink-0 place-items-center rounded-full font-display text-2xl font-bold text-gold-300">{t.name.split(' ').map((n) => n[0]).join('')}</span>
             <div>
               <h3 class="text-xl">{t.name}</h3>
               <p class="text-sm text-stone">{t.role}, {SITE.name}</p>
-              <a href={`tel:${t.phone}`} class="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-peacock-800"><Icon name="lucide:phone" class="size-3.5" />{t.phoneDisplay}</a>
+              <a href={`tel:${t.phone}`} class="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-gold-300"><Icon name="lucide:phone" class="size-3.5" />{t.phoneDisplay}</a>
             </div>
           </article>
         ))}

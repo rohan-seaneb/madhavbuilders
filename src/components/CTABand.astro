@@ -1,23 +1,28 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { Icon } from 'astro-icon/components';
 import { SITE } from '../data/site';
 import { url } from '../lib/url';
-import FeatherMark from './FeatherMark.astro';
-interface Props { title?: string; text?: string }
+import defaultImg from '../assets/images/villa-entrance.jpg';
+interface Props { title?: string; text?: string; image?: ImageMetadata }
 const {
   title = 'Before buying a property anywhere, do visit us.',
   text = 'Walk through our villas, duplexes and plots in Anand or our tower in Manjalpur, Vadodara. Our team will guide you on availability, pricing and home loans.',
+  image = defaultImg,
 } = Astro.props;
 ---
 
-<section class="container-x py-16 sm:py-20" aria-labelledby="cta-title">
-  <div class="relative isolate overflow-hidden rounded-3xl bg-peacock-900 px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
-    <FeatherMark class="absolute -right-6 -bottom-16 -z-10 w-56 opacity-20 sm:w-72" />
-    <h2 id="cta-title" class="mt-3 max-w-2xl text-3xl text-white sm:text-4xl">{title}</h2>
-    <p class="mt-4 max-w-xl text-white/80">{text}</p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+<!-- Closing invitation: a full-width evening photograph with one action -->
+<section class="relative isolate overflow-hidden bg-night" aria-labelledby="cta-title">
+  <Image src={image} alt="" widths={[800, 1400, 2000]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/80 to-night/30"></div>
+  <div class="container-x py-20 sm:py-28">
+    <h2 id="cta-title" class="max-w-2xl text-3xl text-white sm:text-5xl">{title}</h2>
+    <p class="mt-5 max-w-xl text-lg text-white/85">{text}</p>
+    <div class="mt-9 flex flex-col gap-3 sm:flex-row">
       <a href={url('/contact/#enquiry')} class="btn-gold"><Icon name="lucide:calendar-check" class="size-5" aria-hidden="true" />Book a site visit</a>
-      <a href={`tel:${SITE.phone}`} class="btn-ghost"><Icon name="lucide:phone" class="size-5" aria-hidden="true" />Call {SITE.phoneDisplay}</a>
+      <a href={`tel:${SITE.phone}`} class="btn-outline"><Icon name="lucide:phone" class="size-5" aria-hidden="true" />Call {SITE.phoneDisplay}</a>
     </div>
   </div>
 </section>

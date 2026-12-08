@@ -4,13 +4,13 @@ interface Props { faqs: { q: string; a: string }[] }
 const { faqs } = Astro.props;
 ---
 
-<div class="divide-y divide-ink/10 rounded-2xl border border-ink/15 bg-white">
+<div class="divide-y divide-ink/10 rounded-2xl border border-ink/15 bg-surface">
   {
     faqs.map((f, i) => (
       <details class="faq group px-5 sm:px-6" open={i === 0}>
         <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
           {f.q}
-          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-peacock-50 text-peacock-900 transition group-open:rotate-45" aria-hidden="true">
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-white/8 text-gold-300 transition group-open:rotate-45" aria-hidden="true">
             <Icon name="lucide:plus" class="size-4" />
           </span>
         </summary>
