@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/pages/projects/[slug].astro"
+        ],
+        "createdAt": "2026-12-08T08:53:52.328Z",
+        "reason": "Claude triage: lightbox <img> inside the photo-viewer dialog gets its src from the clicked gallery link in script before showModal(); verified working in browser this session"
+      }
+    ]
+  }
+}

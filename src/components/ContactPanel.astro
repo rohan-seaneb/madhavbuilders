@@ -4,7 +4,7 @@ import { SITE } from '../data/site';
 import { getProject } from '../data/projects';
 
 interface Props { project?: string; title?: string }
-const { project, title = 'Book a Free Site Visit' } = Astro.props;
+const { project, title = 'Book a site visit' } = Astro.props;
 const p = project ? getProject(project) : undefined;
 const uid = `c${Math.random().toString(36).slice(2, 8)}`;
 
@@ -26,7 +26,7 @@ const people = [
       <span class="bg-peacock-50 grid size-12 shrink-0 place-items-center rounded-xl text-peacock-800" aria-hidden="true"><Icon name="lucide:calendar-heart" class="size-6" /></span>
       <div>
         <h2 id={`${uid}-title`} class="text-2xl">{title}</h2>
-        <p class="text-sm text-stone">Talk to us directly — no forms, quick answers.</p>
+        <p class="text-sm text-stone">Call or message us directly. We answer the same day.</p>
       </div>
     </div>
 

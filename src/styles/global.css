@@ -13,7 +13,6 @@
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Marcellus', 'Iowan Old Style', Georgia, serif; /* echoes the flared gold “M” of the logo */
-  --font-script: 'Pacifico', 'Brush Script MT', cursive; /* echoes “Builders” in the logo */
 
   /* Type scale: 17px body, steps of roughly 1.2–1.25 (Bringhurst-style) */
   --text-xs: 0.8125rem; /* 13 */
@@ -259,19 +258,6 @@ details.faq[open]::details-content {
 .snap-row {
   scrollbar-width: thin;
   scrollbar-color: #acd4d1 transparent;
-}
-
-/* Accent words in headings: deep gold on light, bright gold on dark (both AA) */
-@utility text-accent {
-  color: var(--color-gold-800);
-  font-family: var(--font-script);
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.bg-ink .text-accent,
-.bg-peacock-900 .text-accent,
-.on-dark .text-accent {
-  color: var(--color-gold-300);
 }
 
 .no-scrollbar {

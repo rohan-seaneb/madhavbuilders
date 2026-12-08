@@ -78,7 +78,7 @@ export const VALUES = [
 export const HOME_FAQ = [
   {
     q: 'Which projects does Madhav Builders have in Anand?',
-    a: 'Madhav Builders has Madhav Villa (3 & 4 BHK luxurious villas), Madhav Arcade (commercial shops and restaurant) and Madhav Upvan (3 & 4 BHK duplexes with open plots) — all on Vidyanagar–Vadtal Road near Jol Bus Stand, Anand 388315.',
+    a: 'Madhav Builders has Madhav Villa (3 & 4 BHK luxurious villas), Madhav Arcade (commercial shops and restaurant) and Madhav Upvan (3 & 4 BHK duplexes with open plots), all on Vidyanagar–Vadtal Road near Jol Bus Stand, Anand 388315.',
   },
   {
     q: 'Do you have any project in Vadodara?',

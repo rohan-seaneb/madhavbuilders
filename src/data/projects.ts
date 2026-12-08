@@ -116,7 +116,7 @@ const ANAND_PAYMENT = [
 ];
 
 const JOL_LANDMARKS = [
-  { icon: 'lucide:bus', name: 'Jol Bus Stand — walking distance' },
+  { icon: 'lucide:bus', name: 'Jol Bus Stand, walking distance' },
   { icon: 'lucide:route', name: 'Direct on Vidyanagar–Vadtal Road' },
   { icon: 'lucide:landmark', name: 'Vadtal Swaminarayan Temple' },
   { icon: 'lucide:school', name: 'Delhi Public School' },
@@ -142,14 +142,14 @@ export const PROJECTS: Project[] = [
     priceNote: 'Price on request',
     seoTitle: '3 & 4 BHK Luxury Villas in Anand | Madhav Villa, Vidyanagar–Vadtal Road',
     seoDescription:
-      'Madhav Villa — 38 luxurious 3 BHK (1250 sq.ft.) & 4 BHK (1800 sq.ft.) villas near Jol Bus Stand on Vidyanagar–Vadtal Road, Anand. Gated campus, garden, CCTV, PNG gas. Completed project with happy families.',
+      'Madhav Villa: 38 luxurious 3 BHK (1250 sq.ft.) & 4 BHK (1800 sq.ft.) villas near Jol Bus Stand on Vidyanagar–Vadtal Road, Anand. Gated campus, garden, CCTV, PNG gas. Completed project with happy families.',
     keywords: ['3 BHK villa in Anand', '4 BHK villa in Anand', 'villas on Vidyanagar Vadtal Road', 'bungalow in Jol Anand', 'row house Anand', 'gated community Anand'],
     summary:
-      'Successfully completed — 38 elegantly designed 3 & 4 BHK villas in a secure, landscaped gated community on the outskirts of Anand, now home to happy families.',
+      'Completed: 38 3 & 4 BHK villas in a secure, landscaped gated community on the outskirts of Anand, now home to happy families.',
     description: [
-      'Welcome to Madhav Villa, a haven of refined living nestled on Vidyanagar–Vadtal Road, near Jol Bus Stand in Anand. The community brings together 29 exquisite 3 BHK and 9 spacious 4 BHK villas, each with its own parking, private garden space and a timeless classical elevation with arched windows and brick-finish facades.',
-      'Every home is built with premium materials — vitrified flooring, granite kitchen platforms, concealed wiring with modular switches and teak-frame main doors — and sits within a gated campus with an elegant entrance, landscaped garden, children’s play area, senior citizens’ sitting zone, 24×7 security and CCTV surveillance.',
-      'Madhav Villa is a completed project and a proud reflection of the Madhav promise — delivered as planned and now a thriving community of resident families. Set in the fast-growing suburban belt between Vallabh Vidyanagar and Vadtal, it offers the calm of open surroundings with quick access to schools, colleges, temples and Anand city.',
+      'Madhav Villa is on Vidyanagar–Vadtal Road, near Jol Bus Stand in Anand. The community has 29 three-bedroom (3 BHK) and 9 four-bedroom (4 BHK) villas, each with its own parking, private garden space and a timeless classical elevation with arched windows and brick-finish facades.',
+      'Every home is built with vitrified flooring, granite kitchen platforms, concealed wiring with modular switches and teak-frame main doors, and sits within a gated campus with a gated entrance, landscaped garden, children’s play area, senior citizens’ sitting zone, 24×7 security and CCTV surveillance.',
+      'Madhav Villa is a completed project and delivered as planned and now lived in by its resident families. Set in the fast-growing suburban belt between Vallabh Vidyanagar and Vadtal, it offers the calm of open surroundings with quick access to schools, colleges, temples and Anand city.',
     ],
     stats: [
       { value: '38', label: 'Luxury Villas' },
@@ -157,7 +157,7 @@ export const PROJECTS: Project[] = [
       { value: '9', label: '4 BHK Villas' },
       { value: '1250–1800', label: 'sq.ft. Built-up' },
     ],
-    hero: { src: villaHero, alt: 'Madhav Villa — 3 & 4 BHK luxurious villas with classical elevation in Anand at dusk' },
+    hero: { src: villaHero, alt: 'Madhav Villa, 3 & 4 BHK villas with classical elevation in Anand at dusk' },
     gallery: [
       { src: villaHero, alt: 'Row of Madhav Villa luxury bungalows at night, Anand', caption: 'Villa streetscape' },
       { src: villaElev, alt: 'Madhav Villa 3 BHK villa front elevation with arched windows', caption: '3 BHK villa elevation' },
@@ -198,14 +198,14 @@ export const PROJECTS: Project[] = [
     faqs: [
       { q: 'Is Madhav Villa completed?', a: 'Yes. Madhav Villa is a completed project and families are already living there. For any resale or remaining availability, call +91 99255 91818 or +91 97255 59849.' },
       { q: 'What sizes are available at Madhav Villa?', a: 'The 3 BHK villa has a built-up area of 1250 sq.ft. and the 4 BHK villa has a built-up area of 1800 sq.ft. with a private top-floor terrace.' },
-      { q: 'Where exactly is Madhav Villa located?', a: 'Madhav Villa is near Jol Bus Stand on Vidyanagar–Vadtal Road, Jol, Anand, Gujarat 388315 — between Vallabh Vidyanagar and Vadtal.' },
+      { q: 'Where exactly is Madhav Villa located?', a: 'Madhav Villa is near Jol Bus Stand on Vidyanagar–Vadtal Road, Jol, Anand, Gujarat 388315, between Vallabh Vidyanagar and Vadtal.' },
       { q: 'What is the price of a villa at Madhav Villa?', a: 'Prices depend on villa type and plot. Please call +91 99255 91818 / +91 97255 59849 or send an enquiry for the latest price list and availability.' },
       { q: 'Is home loan available?', a: 'Yes, we partner with several leading banks and financial institutions to make home-loan processing simple.' },
-      { q: 'Is there a 360° virtual tour?', a: 'Yes — you can explore Madhav Villa in a 360° view online, or visit our site office for a guided tour.' },
+      { q: 'Is there a 360° virtual tour?', a: 'Yes. You can explore Madhav Villa in a 360° view online, or visit our site office for a guided tour.' },
     ],
     team: [
-      { role: 'Architect', name: 'Rachana Associate, Nirav Parekh — Vadodara' },
-      { role: 'Structure Consultant', name: 'Nitin Sidhpura — Vadodara' },
+      { role: 'Architect', name: 'Rachana Associate, Nirav Parekh, Vadodara' },
+      { role: 'Structure Consultant', name: 'Nitin Sidhpura, Vadodara' },
     ],
     links: [{ label: 'Explore in 360° view', href: 'http://360.madhavbuilders.com', icon: 'lucide:rotate-3d' }],
     mapQuery: 'Madhav Villa, Jol, Vidyanagar Vadtal Road, Anand, Gujarat 388315',
@@ -228,14 +228,14 @@ export const PROJECTS: Project[] = [
     priceNote: 'Value-for-money open plots',
     seoTitle: 'Open Plots & 3/4 BHK Duplex in Anand | Madhav Upvan, Jol – Vadtal Road',
     seoDescription:
-      'Madhav Upvan — 18 luxurious 3 & 4 BHK duplexes and 63 value-for-money open plots on Bakrol–Vadtal Road, Jol, Anand. Club house, gym, swimming pool, garden & 24×7 security. Booking open.',
+      'Madhav Upvan: 18 luxurious 3 & 4 BHK duplexes and 63 value-for-money open plots on Bakrol–Vadtal Road, Jol, Anand. Club house, gym, swimming pool, garden & 24×7 security. Booking open.',
     keywords: ['open plots in Anand', 'plots near Vallabh Vidyanagar', 'duplex in Anand', '3 BHK duplex Anand', 'NA plots Vadtal Road', 'residential plots Jol Anand'],
     summary:
-      'A green, gated township next to Madhav Villa — luxurious 3 & 4 BHK duplexes and value-for-money open plots with club house, gym and swimming pool.',
+      'A green, gated township next to Madhav Villa, with 3 & 4 BHK duplexes and value-for-money open plots with club house, gym and swimming pool.',
     description: [
-      'Madhav Upvan is our newest gated community on Bakrol–Vadtal Road, right next to Madhav Villa near Jol Bus Stand, Anand. Spread around a 10,927 sq.ft. common plot, it offers 18 luxurious 3 & 4 BHK duplexes and 63 open plots — giving you the choice to move into a ready-designed home or build your own dream bungalow.',
+      'Madhav Upvan is our newest gated community on Bakrol–Vadtal Road, right next to Madhav Villa near Jol Bus Stand, Anand. Spread around a 10,927 sq.ft. common plot, it offers 18 luxurious 3 & 4 BHK duplexes and 63 open plots, so you can move into a ready-designed home or build your own dream bungalow.',
       'Life at Upvan revolves around its lifestyle hub: a club house, gym, game zone, gazebo, swimming pool and landscaped garden with children’s play equipment, all inside a compound-walled campus with 40 ft wide main road, 25 ft internal roads, designer street lights and CCTV surveillance.',
-      'Each duplex is a G+2 home with private parking, spacious living & dining, puja/store room, balconies on the upper floor and an open terrace — finished with the same premium specifications Madhav Builders is known for.',
+      'Each duplex is a G+2 home with private parking, spacious living & dining, puja/store room, balconies on the upper floor and an open terrace, finished to the same specification as Madhav Villa.',
     ],
     stats: [
       { value: '81', label: 'Total Units' },
@@ -249,7 +249,7 @@ export const PROJECTS: Project[] = [
       { src: upvanGarden, alt: 'Landscape garden with seating in front of Madhav Upvan duplexes', caption: 'Landscape garden' },
       { src: upvanElev, alt: 'Madhav Upvan 3 BHK duplex front elevation', caption: 'Duplex elevation' },
       { src: upvanGate, alt: 'Main entry gate of Madhav Upvan gated community', caption: 'Main entry gate' },
-      { src: upvanAmen, alt: 'Madhav Upvan amenities — kids play area, gym, gazebo, swimming pool and garden', caption: 'Lifestyle amenities' },
+      { src: upvanAmen, alt: 'Madhav Upvan amenities: kids play area, gym, gazebo, swimming pool and garden', caption: 'Lifestyle amenities' },
       { src: upvanLayout, alt: 'Madhav Upvan site layout with 18 duplexes, 63 open plots and common plot', caption: 'Site layout' },
     ],
     plans: [
@@ -318,13 +318,13 @@ export const PROJECTS: Project[] = [
     priceNote: 'Price on request',
     seoTitle: 'Commercial Shops for Sale in Anand | Madhav Arcade, Vidyanagar–Vadtal Road',
     seoDescription:
-      'Madhav Arcade — 22 highway-facing commercial shops, a restaurant and large upper-floor halls for banquets or offices on Vidyanagar–Vadtal Road, Jol, Anand. Ample parking. Enquire now.',
+      'Madhav Arcade: 22 highway-facing commercial shops, a restaurant and large upper-floor halls for banquets or offices on Vidyanagar–Vadtal Road, Jol, Anand. Ample parking. Enquire now.',
     keywords: ['shops for sale in Anand', 'commercial property Anand', 'shop on Vadtal Road', 'office space Anand', 'banquet hall space Anand'],
     summary:
-      'A premier commercial address on the highway frontage of Madhav Villa — retail shops, a restaurant and spacious upper-floor halls with dedicated parking.',
+      'A premier commercial address on the highway frontage of Madhav Villa, with retail shops, a restaurant and spacious upper-floor halls with dedicated parking.',
     description: [
       'Madhav Arcade is the commercial heart of the Madhav Villa campus, facing the busy Vidyanagar–Vadtal highway near Jol Bus Stand. Its grand classical facade, double-height shopfronts and large paved parking forecourt give every business strong visibility and easy access.',
-      'The ground and first floors offer 22 well-proportioned shops along a 7.50 m wide approach, while the second and third floors are planned as large open halls — ideal for a restaurant, banquet hall, showroom, coaching centre or corporate office.',
+      'The ground and first floors offer 22 well-proportioned shops along a 7.50 m wide approach, while the second and third floors are planned as large open halls that suit a restaurant, banquet hall, showroom, coaching centre or corporate office.',
       'With a captive residential catchment from Madhav Villa and Madhav Upvan and steady highway traffic between Vallabh Vidyanagar and Vadtal, Madhav Arcade is a smart investment for business owners and investors alike.',
     ],
     stats: [
@@ -385,12 +385,12 @@ export const PROJECTS: Project[] = [
     priceNote: 'Price on request',
     seoTitle: '3 BHK Flats in Manjalpur, Vadodara | Muktidham Apartments – RERA Approved',
     seoDescription:
-      'Muktidham Apartments — a single-tower, RERA-registered residential project with 42 apartments and ground-floor shops at Tulsidham Char Rasta, Manjalpur, Vadodara. 2 lifts, basement parking, solar power.',
+      'Muktidham Apartments: a single-tower, RERA-registered residential project with 42 apartments and ground-floor shops at Tulsidham Char Rasta, Manjalpur, Vadodara. 2 lifts, basement parking, solar power.',
     keywords: ['3 BHK flats in Manjalpur', 'new projects in Manjalpur Vadodara', 'flats near Tulsidham Char Rasta', 'shops for sale Manjalpur', 'redevelopment project Vadodara', 'RERA approved flats Vadodara'],
     summary: 'One tower. One exclusive address. A thoughtfully planned single-tower residence in the established neighbourhood of Manjalpur.',
     description: [
       'Welcome to Muktidham, a thoughtfully planned single-tower residential address in Manjalpur, Vadodara. Designed for those who appreciate privacy, comfort and a close-knit living experience, Muktidham brings together modern homes and the convenience of an established location. Fewer homes. More privacy. A better sense of belonging.',
-      'The tower rises seven residential floors above ground-floor retail, with six homes per floor, two automated elevators, a well-designed entrance foyer and two levels of basement parking — all on a 36 m wide main road at Tulsidham Char Rasta.',
+      'The tower rises seven residential floors above ground-floor retail, with six homes per floor, two automated elevators, a well-designed entrance foyer and two levels of basement parking, all on a 36 m wide main road at Tulsidham Char Rasta.',
       'Homes feature vitrified flooring, granite kitchen platforms, branded CP fittings and sanitary ware, concealed ISI wiring with MCBs and modular switches, while a rooftop solar plant powers common areas as per VMC norms.',
     ],
     stats: [
@@ -402,7 +402,7 @@ export const PROJECTS: Project[] = [
     hero: { src: muktiTower, alt: 'Muktidham Apartments single residential tower with shops at Tulsidham Char Rasta, Manjalpur, Vadodara' },
     gallery: [
       { src: muktiTower, alt: 'Muktidham Apartments tower perspective view', caption: 'Tower perspective' },
-      { src: muktiElev, alt: 'Muktidham Apartments front elevation — Singular in design, distinct in living', caption: 'Front elevation' },
+      { src: muktiElev, alt: 'Muktidham Apartments front elevation', caption: 'Front elevation' },
       { src: muktiSketch, alt: 'Watercolour sketch of Muktidham Apartments tower', caption: 'Artist’s impression' },
     ],
     plans: [
@@ -416,7 +416,7 @@ export const PROJECTS: Project[] = [
         src: muktiGround,
         alt: 'Muktidham Apartments ground floor plan with shops 1A, 1B, 1C and entrance foyer',
         title: 'Ground Floor Plan',
-        details: ['Shop 1A — 28′0″ × 42′5″', 'Shop 1B & 1C — 12′0″ × 42′5″ each', 'Entrance foyer 7′6″ × 23′0″', 'Accessible toilet', 'Frontage on 36 m wide main road'],
+        details: ['Shop 1A: 28′0″ × 42′5″', 'Shop 1B & 1C: 12′0″ × 42′5″ each', 'Entrance foyer 7′6″ × 23′0″', 'Accessible toilet', 'Frontage on 36 m wide main road'],
       },
     ],
     amenities: [
@@ -469,8 +469,8 @@ export const PROJECTS: Project[] = [
       { icon: 'lucide:train-front', name: 'Pratapnagar–Makarpura Road' },
     ],
     faqs: [
-      { q: 'Is Muktidham Apartments RERA registered?', a: 'Yes. RERA No. PR/GJ/VADODARA/VADODARA/Vadodara Municipal Corporation/MAA17413/051026/311230 — verify on gujrera.gujarat.gov.in.' },
-      { q: 'Where is Muktidham Apartments located?', a: 'At Tulsidham Char Rasta, Manjalpur, Vadodara 390011 — close to EVA Mall, Sunshine Global Hospital, Bhavan’s School and Lalbaug.' },
+      { q: 'Is Muktidham Apartments RERA registered?', a: 'Yes. RERA No. PR/GJ/VADODARA/VADODARA/Vadodara Municipal Corporation/MAA17413/051026/311230. Verify it on gujrera.gujarat.gov.in.' },
+      { q: 'Where is Muktidham Apartments located?', a: 'At Tulsidham Char Rasta, Manjalpur, Vadodara 390011, close to EVA Mall, Sunshine Global Hospital, Bhavan’s School and Lalbaug.' },
       { q: 'How many apartments are there?', a: 'The single tower has 42 apartments (six per floor on floors 1 to 7) and three shops on the ground floor, with two levels of basement parking.' },
       { q: 'Who is developing Muktidham?', a: 'Muktidham is developed by A P Enterprise under the Madhav Group, as a redevelopment project.' },
     ],

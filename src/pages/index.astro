@@ -30,7 +30,7 @@ const figures = [
 ];
 
 const steps = [
-  { icon: 'lucide:phone-call', title: 'Enquire', text: 'Call or WhatsApp us — we respond the same day.' },
+  { icon: 'lucide:phone-call', title: 'Enquire', text: 'Call or WhatsApp us. We reply the same day.' },
   { icon: 'lucide:map', title: 'Site visit', text: 'Guided walkthrough of homes, plots and amenities.' },
   { icon: 'lucide:file-check-2', title: 'Book and finance', text: 'Transparent paperwork with home-loan assistance from leading banks.' },
   { icon: 'lucide:key-round', title: 'Move in', text: 'Stage-wise construction updates till possession day.' },
@@ -48,7 +48,7 @@ const why = [
 
 <Base
   title="Madhav Builders | Luxury 3 & 4 BHK Villas, Duplex & Plots in Anand"
-  description="Madhav Builders — trusted real estate developers in Anand, Gujarat. Luxury 3 & 4 BHK villas, duplexes, open plots & shops on Vidyanagar–Vadtal Road, and apartments in Manjalpur, Vadodara."
+  description="Madhav Builders, real estate developers in Anand, Gujarat. Luxury 3 & 4 BHK villas, duplexes, open plots & shops on Vidyanagar–Vadtal Road, and apartments in Manjalpur, Vadodara."
   keywords={['builders in Anand', 'real estate developer Anand', '3 BHK villa Anand', 'open plots Anand', 'property on Vidyanagar Vadtal Road', 'flats in Manjalpur Vadodara']}
   schema={[faqSchema(HOME_FAQ), itemListSchema(PROJECTS.map((p) => ({ name: p.name, path: `/projects/${p.slug}/` })))]}
 >
@@ -60,7 +60,7 @@ const why = [
 
     <div class="container-x flex min-h-[calc(100svh-5rem)] flex-col justify-end pt-24 pb-8 lg:min-h-[calc(100svh-6rem)] lg:pb-10">
       <h1 class="max-w-4xl text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">
-        {villa.stats[0].value} villas handed over in Anand. <span class="text-accent">Madhav Upvan</span> is now booking.
+        {villa.stats[0].value} villas handed over in Anand. Madhav Upvan is now booking.
       </h1>
       <p class="mt-6 max-w-2xl text-lg text-white/90">
         Madhav Builders develops gated villas, duplexes, open plots and shops on Vidyanagar–Vadtal Road in Anand, and apartments in Manjalpur, Vadodara.
@@ -118,7 +118,7 @@ const why = [
         <a href={url('/projects/')} class="btn-outline shrink-0">All projects</a>
       </div>
       <div class="mt-12 lg:mt-16">
-        {[upvan, villa, arcade, mukti].map((p, i) => <ProjectRow project={p} flip={i % 2 === 1} />)}
+        {[upvan, villa, arcade, mukti].map((p, i) => <ProjectRow project={p} flip={i % 2 === 1} image={p === villa ? p.gallery[1] : undefined} />)}
       </div>
     </div>
   </section>
@@ -164,7 +164,7 @@ const why = [
         </li>
         <li class="route-stop route-stop--main">
           <span class="route-dot route-dot--main" aria-hidden="true"></span>
-          <h3 class="text-3xl">Jol</h3>
+          <h3 class="text-2xl sm:text-3xl">Jol</h3>
           <p class="mt-1 text-sm text-stone">Near Jol Bus Stand</p>
           <ul class="mt-5 grid gap-3 sm:grid-cols-3 lg:gap-4">
             {
@@ -191,7 +191,7 @@ const why = [
       <div class="mt-16 grid grid-cols-1 gap-6 border-t border-ink/15 pt-10 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-4">
           <p class="eyebrow">Vadodara</p>
-          <h3 class="mt-1 text-3xl">Manjalpur</h3>
+          <h3 class="mt-1 text-2xl sm:text-3xl">Manjalpur</h3>
           <p class="mt-1 text-sm text-stone">Near Tulsidham Char Rasta</p>
         </div>
         <a href={url(`/projects/${mukti.slug}/`)} class="group block rounded-lg border border-ink/15 bg-white p-4 transition-colors hover:border-peacock-700 lg:col-span-4">

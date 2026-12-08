@@ -15,9 +15,9 @@ import upvanElev from '../assets/images/upvan-elevation.jpg';
 
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'About Us', path: '/about/' }];
 const pillars = [
-  { icon: 'lucide:landmark', title: 'A Legacy of Quality and Commitment', text: `Founded by visionary entrepreneur ${SITE.founder}, Madhav Builders was built on the pillars of quality, integrity and customer satisfaction. Every project reflects meticulous planning and a refusal to compromise.` },
-  { icon: 'lucide:users-round', title: 'Beyond Bricks and Mortar', text: 'We build communities, not just houses — with landscaped gardens, children’s play areas, senior citizen sitting zones and round-the-clock security that bring neighbours together.' },
-  { icon: 'lucide:heart-handshake', title: 'From Foundations to Families', text: 'A home is the foundation of a lifetime of memories. We use superior materials and innovative design so that your family enjoys comfort and peace of mind for years.' },
+  { icon: 'lucide:landmark', title: `Started in Anand by ${SITE.founder}`, text: `${SITE.founder} founded Madhav Builders in Anand over ${SITE.experience.replace('+', '')} years ago. The first community, Madhav Villa, is complete: 38 villas, all handed over to their owners.` },
+  { icon: 'lucide:users-round', title: 'Shared spaces on every campus', text: 'Each project has landscaped gardens, a children’s play area, a senior citizen sitting area and round-the-clock security behind a compound wall.' },
+  { icon: 'lucide:heart-handshake', title: 'Materials named up front', text: 'Vitrified flooring, granite kitchen platforms and branded fittings are written into each project’s specification, so you know what goes into your home before you book.' },
 ];
 const aboutSchema = {
   '@context': 'https://schema.org',
@@ -30,7 +30,7 @@ const aboutSchema = {
 
 <Base
   title="About Us – Madhav Builders, Trusted Builders in Anand Since a Decade"
-  description="Madhav Builders — founded by Deepen Patel — has spent over a decade building quality homes and lasting relationships in Anand & Vadodara, Gujarat."
+  description="Madhav Builders, founded by Deepen Patel, has spent over a decade building quality homes and lasting relationships in Anand & Vadodara, Gujarat."
   image={heroImg}
   schema={[breadcrumbSchema(crumbs), aboutSchema]}
 >
@@ -48,8 +48,8 @@ const aboutSchema = {
       <div>
         <SectionHeading align="left" title="Named after Madhav" />
         <div class="prose-mb mt-6">
-          <p>Madhav Builders is a real estate developer and part of the {SITE.group}. Our name and our flute-and-peacock-feather emblem are inspired by Shri Krishna (Madhav) — a reminder of the harmony, beauty and devotion we bring to every home.</p>
-          <p>From the classical villas of <strong>Madhav Villa</strong> and the commercial frontage of <strong>Madhav Arcade</strong> on Vidyanagar–Vadtal Road, to the green township of <strong>Madhav Upvan</strong> and the boutique <strong>Muktidham Apartments</strong> tower in Manjalpur, Vadodara — every address is designed for comfort, convenience and modern living.</p>
+          <p>Madhav Builders is a real estate developer and part of the {SITE.group}. Our name and our flute-and-peacock-feather emblem are inspired by Shri Krishna (Madhav), a reminder of the harmony, beauty and devotion we bring to every home.</p>
+          <p>Our projects run from the classical villas of <strong>Madhav Villa</strong> and the commercial frontage of <strong>Madhav Arcade</strong> on Vidyanagar–Vadtal Road, to the green township of <strong>Madhav Upvan</strong> and the boutique <strong>Muktidham Apartments</strong> tower in Manjalpur, Vadodara.</p>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-4">
