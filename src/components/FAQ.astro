@@ -7,7 +7,7 @@ const { faqs } = Astro.props;
 <div class="divide-y divide-ink/10 rounded-2xl border border-ink/15 bg-white">
   {
     faqs.map((f, i) => (
-      <details class="group px-5 sm:px-6" open={i === 0}>
+      <details class="faq group px-5 sm:px-6" open={i === 0}>
         <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
           {f.q}
           <span class="grid size-8 shrink-0 place-items-center rounded-full bg-peacock-50 text-peacock-900 transition group-open:rotate-45" aria-hidden="true">

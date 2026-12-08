@@ -184,7 +184,7 @@ const contacts = p.contact ?? SITE.team.map((t) => ({ label: t.name, phone: t.ph
         {p.gallery.map((g, i) => (
           <li class:list={['w-[85%] shrink-0 snap-center md:w-auto', i === 0 ? 'md:col-span-4 md:row-span-2' : 'md:col-span-2']}>
             <a href={g.src.src} class="group relative block h-full overflow-hidden rounded-2xl" data-lightbox>
-              <Image src={g.src} alt={g.alt} widths={[480, 800, 1200]} sizes={i === 0 ? '(min-width:768px) 66vw, 85vw' : '(min-width:768px) 33vw, 85vw'} class="aspect-[4/3] size-full object-cover transition duration-500 group-hover:scale-105" />
+              <Image src={g.src} alt={g.alt} widths={[480, 800, 1200]} sizes={i === 0 ? '(min-width:768px) 66vw, 85vw' : '(min-width:768px) 33vw, 85vw'} class="aspect-[4/3] size-full object-cover transition duration-300 ease-(--ease-out) group-hover:scale-105" />
               {g.caption && <span class="chip absolute bottom-3 left-3 bg-white text-ink">{g.caption}</span>}
               <span class="sr-only"> – open larger image</span>
               <span class="absolute top-3 right-3 grid size-10 place-items-center rounded-full bg-ink/80 text-white" aria-hidden="true"><Icon name="lucide:expand" class="size-4" /></span>
