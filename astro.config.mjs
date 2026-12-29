@@ -36,6 +36,9 @@ export default defineConfig({
     '/about-us': to('/about/'),
     '/contactus': to('/contact/'),
     '/privacy': to('/privacy-policy/'),
+    // Removed pages
+    '/projects/muktidham-apartments': to('/projects/'),
+    '/property-in-vadodara': to('/projects/'),
   },
   image: {
     responsiveStyles: true,

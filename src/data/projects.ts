@@ -15,11 +15,6 @@ import upvanLayout from '../assets/images/upvan-site-layout.jpg';
 import upvanPlans from '../assets/images/upvan-floor-plans.jpg';
 import upvanGate from '../assets/images/upvan-entry-gate.jpg';
 import upvanAmen from '../assets/images/upvan-amenities.jpg';
-import muktiTower from '../assets/images/muktidham-tower.jpg';
-import muktiElev from '../assets/images/muktidham-elevation.jpg';
-import muktiGround from '../assets/images/muktidham-ground-floor.jpg';
-import muktiTypical from '../assets/images/muktidham-typical-floor.jpg';
-import muktiSketch from '../assets/images/muktidham-sketch.jpg';
 import upvanLogo from '../assets/brand/madhav-upvan-logo.png';
 
 export type Pic = { src: ImageMetadata; alt: string; caption?: string };
@@ -29,11 +24,11 @@ export interface Project {
   slug: string;
   name: string;
   tagline: string;
-  category: 'Residential Villas' | 'Commercial' | 'Duplex & Open Plots' | 'Apartments & Shops';
+  category: 'Residential Villas' | 'Commercial' | 'Duplex & Open Plots';
   /** schema.org type used in JSON-LD */
   schemaType: string;
   status: Status;
-  city: 'Anand' | 'Vadodara';
+  city: 'Anand';
   locality: string;
   address: string;
   postalCode: string;
@@ -369,129 +364,6 @@ export const PROJECTS: Project[] = [
     mapUrl: 'https://maps.app.goo.gl/vdAPnv1MXjmkVuC3A',
     brochure: { href: '/brochures/madhav-villa-arcade-brochure.pdf', size: '2.0 MB', label: 'Madhav Villa & Arcade brochure' },
     disclaimer: STANDARD_DISCLAIMER,
-  },
-  {
-    slug: 'muktidham-apartments',
-    name: 'Muktidham Apartments',
-    tagline: 'Splendid Apartments & Shops in Manjalpur, Vadodara',
-    category: 'Apartments & Shops',
-    schemaType: 'ApartmentComplex',
-    status: 'Booking Open',
-    city: 'Vadodara',
-    locality: 'Manjalpur',
-    address: 'Muktidham Apartment, Tulsidham Char Rasta, Manjalpur, Vadodara, Gujarat 390011',
-    postalCode: '390011',
-    config: '2 & 3 BHK Apartments + Shops',
-    priceNote: 'Price on request',
-    seoTitle: '3 BHK Flats in Manjalpur, Vadodara | Muktidham Apartments – RERA Approved',
-    seoDescription:
-      'Muktidham Apartments: a single-tower, RERA-registered residential project with 42 apartments and ground-floor shops at Tulsidham Char Rasta, Manjalpur, Vadodara. 2 lifts, basement parking, solar power.',
-    keywords: ['3 BHK flats in Manjalpur', 'new projects in Manjalpur Vadodara', 'flats near Tulsidham Char Rasta', 'shops for sale Manjalpur', 'redevelopment project Vadodara', 'RERA approved flats Vadodara'],
-    summary: 'One tower. One exclusive address. A thoughtfully planned single-tower residence in the established neighbourhood of Manjalpur.',
-    description: [
-      'Welcome to Muktidham, a thoughtfully planned single-tower residential address in Manjalpur, Vadodara. Designed for those who appreciate privacy, comfort and a close-knit living experience, Muktidham brings together modern homes and the convenience of an established location. Fewer homes. More privacy. A better sense of belonging.',
-      'The tower rises seven residential floors above ground-floor retail, with six homes per floor, two automated elevators, a well-designed entrance foyer and two levels of basement parking, all on a 36 m wide main road at Tulsidham Char Rasta.',
-      'Homes feature vitrified flooring, granite kitchen platforms, branded CP fittings and sanitary ware, concealed ISI wiring with MCBs and modular switches, while a rooftop solar plant powers common areas as per VMC norms.',
-    ],
-    stats: [
-      { value: '42', label: 'Apartments' },
-      { value: '3', label: 'Ground-floor Shops' },
-      { value: '7', label: 'Residential Floors' },
-      { value: '2', label: 'Basement Parking Levels' },
-    ],
-    hero: { src: muktiTower, alt: 'Muktidham Apartments single residential tower with shops at Tulsidham Char Rasta, Manjalpur, Vadodara' },
-    gallery: [
-      { src: muktiTower, alt: 'Muktidham Apartments tower perspective view', caption: 'Tower perspective' },
-      { src: muktiElev, alt: 'Muktidham Apartments front elevation', caption: 'Front elevation' },
-      { src: muktiSketch, alt: 'Watercolour sketch of Muktidham Apartments tower', caption: 'Artist’s impression' },
-    ],
-    plans: [
-      {
-        src: muktiTypical,
-        alt: 'Muktidham Apartments typical floor plan, 1st to 7th floor, six apartments per floor',
-        title: 'Typical Floor Plan (1st–7th Floor)',
-        details: ['6 apartments per floor (x01–x06)', 'Living rooms up to 20′0″ × 10′6″', 'Kitchens with separate wash area', 'Attached & common toilets, balconies', '5′6″ wide passages, lift lobby'],
-      },
-      {
-        src: muktiGround,
-        alt: 'Muktidham Apartments ground floor plan with shops 1A, 1B, 1C and entrance foyer',
-        title: 'Ground Floor Plan',
-        details: ['Shop 1A: 28′0″ × 42′5″', 'Shop 1B & 1C: 12′0″ × 42′5″ each', 'Entrance foyer 7′6″ × 23′0″', 'Accessible toilet', 'Frontage on 36 m wide main road'],
-      },
-    ],
-    amenities: [
-      { icon: 'lucide:building-2', label: 'Eye-catching building elevation' },
-      { icon: 'lucide:door-open', label: 'Well-designed entrance foyer' },
-      { icon: 'lucide:arrow-up-down', label: 'Two automated elevators (Omega or equivalent)' },
-      { icon: 'lucide:cctv', label: 'CCTV in ground-floor foyer' },
-      { icon: 'lucide:square-parking', label: 'Two-level basement parking' },
-      { icon: 'lucide:sun', label: 'Solar power plant for common areas (VMC norms)' },
-      { icon: 'lucide:flame-kindling', label: 'Fire safety as per VMC norms' },
-      { icon: 'lucide:mail', label: 'Letter box & meter room' },
-      { icon: 'lucide:droplet', label: 'Underground & overhead water tanks' },
-      { icon: 'lucide:grid-2x2', label: 'Fully paved pathway & parking areas' },
-      { icon: 'lucide:umbrella', label: 'China mosaic flooring on terrace' },
-    ],
-    specifications: [
-      { icon: 'lucide:building', title: 'Structure', items: ['RCC frame structure'] },
-      { icon: 'lucide:paint-roller', title: 'Wall Finish & Colour', items: ['White putty finish on all internal walls', 'Double-coat sand-faced plaster with acrylic paint or texture on external walls'] },
-      { icon: 'lucide:grid-3x3', title: 'Flooring', items: ['Vitrified 2′ × 2′ tiles in rooms'] },
-      { icon: 'lucide:chef-hat', title: 'Kitchen', items: ['Granite platform with SS sink & CP fittings', 'Ceramic tiles up to lintel height above counter', 'Kota stone flooring in utility area'] },
-      { icon: 'lucide:bath', title: 'Bathrooms & Toilets', items: ['Ceramic/vitrified tiles on walls and floors', 'CP fittings: Jaquar, Essco, Plumber or equivalent', 'Sanitary ware: Cera, Kohler, Hindustan or equivalent'] },
-      { icon: 'lucide:zap', title: 'Electrification', items: ['Power supply as per GEB norms', 'Concealed conduit wiring of standard ISI brand', 'Adequate power points with MCBs & modular switches'] },
-      { icon: 'lucide:door-open', title: 'Doors & Windows', items: ['Wooden main door with wooden frame', 'Flush internal doors with laminate on both sides', 'Powder-coated aluminium sliding windows'] },
-    ],
-    payment: [
-      {
-        title: 'Apartment',
-        stages: [
-          { stage: 'On booking', pct: '30%' },
-          { stage: 'Ground floor slab', pct: '10%' },
-          { stage: 'First floor slab', pct: '10%' },
-          { stage: 'Second floor slab', pct: '10%' },
-          { stage: 'Third to seventh floor slab (5% each)', pct: '25%' },
-          { stage: 'Masonry & outside plaster', pct: '5%' },
-          { stage: 'Finishing level', pct: '5%' },
-          { stage: 'Before sale deed', pct: '5%' },
-        ],
-      },
-    ],
-    landmarks: [
-      { icon: 'lucide:map-pin', name: 'Tulsidham Char Rasta' },
-      { icon: 'lucide:route', name: 'Manjalpur Main Road' },
-      { icon: 'lucide:shopping-bag', name: 'EVA Mall' },
-      { icon: 'lucide:trophy', name: 'Vrajdham Sports Complex' },
-      { icon: 'lucide:hospital', name: 'Sunshine Global Hospital' },
-      { icon: 'lucide:school', name: 'Bhavan’s School' },
-      { icon: 'lucide:trees', name: 'Lalbaug Garden & Flyover' },
-      { icon: 'lucide:landmark', name: 'Shree Goverdhan Nathji Haveli' },
-      { icon: 'lucide:circle-dot', name: 'Suncity Circle, Patidar & Darbar Chowkdi' },
-      { icon: 'lucide:train-front', name: 'Pratapnagar–Makarpura Road' },
-    ],
-    faqs: [
-      { q: 'Is Muktidham Apartments RERA registered?', a: 'Yes. RERA No. PR/GJ/VADODARA/VADODARA/Vadodara Municipal Corporation/MAA17413/051026/311230. Verify it on gujrera.gujarat.gov.in.' },
-      { q: 'Where is Muktidham Apartments located?', a: 'At Tulsidham Char Rasta, Manjalpur, Vadodara 390011, close to EVA Mall, Sunshine Global Hospital, Bhavan’s School and Lalbaug.' },
-      { q: 'How many apartments are there?', a: 'The single tower has 42 apartments (six per floor on floors 1 to 7) and three shops on the ground floor, with two levels of basement parking.' },
-      { q: 'Who is developing Muktidham?', a: 'Muktidham is developed by A P Enterprise under the Madhav Group, as a redevelopment project.' },
-    ],
-    rera: 'PR/GJ/VADODARA/VADODARA/Vadodara Municipal Corporation/MAA17413/051026/311230',
-    team: [
-      { role: 'Developer', name: 'A P Enterprise (Developer Group: Madhav Group)' },
-      { role: 'Redevelopment Consultant', name: 'Nirav Parekh' },
-      { role: 'Architecture Design', name: 'Rachna Associate' },
-      { role: 'Structure Design', name: 'Tarang Galani' },
-    ],
-    contact: [
-      { label: 'Sales', phone: '+918460656416', display: '+91 84606 56416' },
-      { label: 'Deepen Patel', phone: '+919925591818', display: '+91 99255 91818' },
-    ],
-    links: [{ label: 'Verify on GujRERA', href: 'https://gujrera.gujarat.gov.in/', icon: 'lucide:badge-check' }],
-    mapQuery: 'Muktidham Apartment, Manjalpur, Vadodara, Gujarat 390011',
-    mapCoords: [22.2700873, 73.1976845],
-    mapUrl: 'https://maps.app.goo.gl/cuhjxBY4mdrMZUJp6',
-    brochure: { href: '/brochures/muktidham-apartments-brochure.pdf', size: '1.9 MB', label: 'Muktidham Apartments brochure' },
-    disclaimer:
-      'Stamp duty & registration charges, GST (as actual) or any additional taxes applicable in future, development charge, maintenance deposit and electrical infrastructure charges & deposit will be charged extra as per government norms. Possession will be given only after one month of settlement of all accounts. Continuous default in payments leads to cancellation; 10% administrative charges will be deducted for any cancellation after one month of booking. The developer reserves the right to change the plan, elevation, specification or any details. Changes in structural design and external facade are not permitted. This brochure information is for information purposes only and does not form part of any agreement or legal document.',
   },
 ];
 

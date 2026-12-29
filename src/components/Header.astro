@@ -14,13 +14,11 @@ const logoW = Math.round((logoH * logo.width) / logo.height);
 
 const cities = [
   { city: 'Anand', note: 'Vidyanagar–Vadtal Road, Jol', landing: '/property-in-anand/', items: PROJECTS.filter((p) => p.city === 'Anand') },
-  { city: 'Vadodara', note: 'Manjalpur', landing: '/property-in-vadodara/', items: PROJECTS.filter((p) => p.city === 'Vadodara') },
 ];
 const explore = [
   { label: 'All projects', href: '/projects/', icon: 'lucide:layout-grid' },
   { label: 'Download brochures', href: '/projects/#brochures-title', icon: 'lucide:file-down' },
   { label: 'Property in Anand', href: '/property-in-anand/', icon: 'lucide:map-pinned' },
-  { label: 'Property in Vadodara', href: '/property-in-vadodara/', icon: 'lucide:building-2' },
 ];
 const simple = [
   { key: 'about', label: 'About Us', href: '/about/' },
@@ -53,14 +51,14 @@ const linkCls = (active: boolean) =>
             <div class="container-x grid grid-cols-12 gap-8 py-8">
               {
                 cities.map((c) => (
-                  <section class:list={[c.city === 'Anand' ? 'col-span-7 xl:col-span-6' : 'col-span-5 xl:col-span-3']} aria-labelledby={`mega-${c.city}`}>
+                  <section class="col-span-12 xl:col-span-9" aria-labelledby={`mega-${c.city}`}>
                     <div class="flex items-baseline justify-between gap-3 border-b border-ink/10 pb-3">
                       <h2 id={`mega-${c.city}`} class="text-xl">
                         {c.city}
                         <span class="ml-1 font-sans text-sm text-stone">· {c.note}</span>
                       </h2>
                     </div>
-                    <ul class:list={['mt-4 grid gap-3', c.city === 'Anand' && 'grid-cols-2']}>
+                    <ul class="mt-4 grid grid-cols-3 gap-3">
                       {c.items.map((p) => (
                         <li>
                           <a href={url(`/projects/${p.slug}/`)} class="group flex gap-3 rounded-xl p-2 hover:bg-sand">

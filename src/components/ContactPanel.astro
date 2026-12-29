@@ -13,7 +13,7 @@ const waText = p
   : `Hello ${SITE.name}, I would like to know more about your projects and book a site visit.`;
 const waHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(waText)}`;
 
-// Project-specific numbers first (e.g. Muktidham sales desk), then the team — no duplicates
+// Project-specific numbers first, then the team — no duplicates
 const people = [
   ...(p?.contact ?? []).map((c) => ({ name: c.label, phone: c.phone, display: c.display })),
   ...SITE.team.map((t) => ({ name: t.name, phone: t.phone, display: t.phoneDisplay })),

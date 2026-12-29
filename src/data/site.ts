@@ -2,9 +2,9 @@
 export const SITE = {
   name: 'Madhav Builders',
   group: 'Madhav Group',
-  tagline: 'Crafting Luxurious Living in Anand & Vadodara',
+  tagline: 'Crafting Luxurious Living in Anand',
   description:
-    'Madhav Builders is a trusted real estate developer in Anand, Gujarat, building luxurious 3 & 4 BHK villas, duplexes, open plots, shops and apartments on Vidyanagar–Vadtal Road and in Manjalpur, Vadodara.',
+    'Madhav Builders is a trusted real estate developer in Anand, Gujarat, building luxurious 3 & 4 BHK villas, duplexes, open plots and shops on Vidyanagar–Vadtal Road.',
   url: 'https://www.madhavbuilders.com',
   email: 'info@madhavbuilders.com',
   phone: '+919925591818',
@@ -35,7 +35,7 @@ export const SITE = {
     facebook: 'https://www.facebook.com/MadhavVillaAnand',
     instagram: 'https://www.instagram.com/MadhavVillaAnand',
   },
-  areasServed: ['Anand', 'Vallabh Vidyanagar', 'Jol', 'Vadtal', 'Bakrol', 'Karamsad', 'Vadodara', 'Manjalpur'],
+  areasServed: ['Anand', 'Vallabh Vidyanagar', 'Jol', 'Vadtal', 'Bakrol', 'Karamsad'],
 } as const;
 
 export const NAV = [
@@ -79,10 +79,6 @@ export const HOME_FAQ = [
   {
     q: 'Which projects does Madhav Builders have in Anand?',
     a: 'Madhav Builders has Madhav Villa (3 & 4 BHK luxurious villas), Madhav Arcade (commercial shops and restaurant) and Madhav Upvan (3 & 4 BHK duplexes with open plots), all on Vidyanagar–Vadtal Road near Jol Bus Stand, Anand 388315.',
-  },
-  {
-    q: 'Do you have any project in Vadodara?',
-    a: 'Yes. Muktidham Apartments is a single-tower residential project with apartments and shops at Tulsidham Char Rasta, Manjalpur, Vadodara 390011, developed under the Madhav Group (RERA registered).',
   },
   {
     q: 'Are open plots available near Anand?',

@@ -1,6 +1,6 @@
 # Madhav Builders — Website
 
-Static website for **Madhav Builders**, real estate developers in Anand & Vadodara, built with [Astro](https://astro.build) + Tailwind CSS.
+Static website for **Madhav Builders**, real estate developers in Anand, built with [Astro](https://astro.build) + Tailwind CSS.
 
 ## Run locally
 
@@ -17,21 +17,21 @@ npm run preview    # preview the production build
 | --- | --- |
 | Phone, email, address, social links, team, testimonials, home FAQ | `src/data/site.ts` |
 | Projects (text, stats, amenities, specs, plans, payment terms, FAQs, RERA) | `src/data/projects.ts` |
-| Local SEO landing pages (`/property-in-anand/`, `/property-in-vadodara/`) | `src/data/landings.ts` |
+| Local SEO landing pages (`/property-in-anand/`) | `src/data/landings.ts` |
 | Images (auto-optimised to WebP + responsive sizes) | `src/assets/images/`, `src/assets/brand/` |
 
 ## Pages
 
-`/`, `/projects/`, `/projects/madhav-villa/`, `/projects/madhav-upvan/`, `/projects/madhav-arcade/`, `/projects/muktidham-apartments/`, `/about/`, `/contact/`, `/property-in-anand/`, `/property-in-vadodara/`, `/privacy-policy/`, `404`.
+`/`, `/projects/`, `/projects/madhav-villa/`, `/projects/madhav-upvan/`, `/projects/madhav-arcade/`, `/about/`, `/contact/`, `/property-in-anand/`, `/privacy-policy/`, `404`.
 
 Old URLs (`/our-projects`, `/madhav-villa`, `/about-us`, `/contactus`, `/privacy`) redirect to the new pages.
 
 ## SEO
 
 - Unique title, description, canonical, Open Graph & Twitter tags per page
-- JSON-LD: `HomeAndConstructionBusiness`/`RealEstateAgent` (LocalBusiness), `WebSite`, `BreadcrumbList`, `FAQPage`, `ItemList`, and per-project `GatedResidenceCommunity` / `ApartmentComplex` / `ShoppingCenter`
+- JSON-LD: `HomeAndConstructionBusiness`/`RealEstateAgent` (LocalBusiness), `WebSite`, `BreadcrumbList`, `FAQPage`, `ItemList`, and per-project `GatedResidenceCommunity` / `ShoppingCenter`
 - `sitemap-index.xml` (auto), `robots.txt`, web manifest, geo meta tags
-- Local keyword landing pages for Anand and Vadodara
+- Local keyword landing page for Anand
 
 ## Enquiries
 

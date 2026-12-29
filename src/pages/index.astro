@@ -19,14 +19,12 @@ import upvanGarden from '../assets/images/upvan-garden.jpg';
 const villa = getProject('madhav-villa');
 const upvan = getProject('madhav-upvan');
 const arcade = getProject('madhav-arcade');
-const mukti = getProject('muktidham-apartments');
 
 // Real numbers from each project, each linking to it
 const figures = [
   { slug: villa.slug, value: villa.stats[0].value, label: 'villas at Madhav Villa, completed' },
   { slug: upvan.slug, value: upvan.stats[0].value, label: 'duplexes and plots at Madhav Upvan, booking open' },
   { slug: arcade.slug, value: arcade.stats[0].value, label: 'shops at Madhav Arcade, completed' },
-  { slug: mukti.slug, value: mukti.stats[0].value, label: 'apartments at Muktidham, Manjalpur' },
 ];
 
 const steps = [
@@ -48,8 +46,8 @@ const why = [
 
 <Base
   title="Madhav Builders | Luxury 3 & 4 BHK Villas, Duplex & Plots in Anand"
-  description="Madhav Builders, real estate developers in Anand, Gujarat. Luxury 3 & 4 BHK villas, duplexes, open plots & shops on Vidyanagar–Vadtal Road, and apartments in Manjalpur, Vadodara."
-  keywords={['builders in Anand', 'real estate developer Anand', '3 BHK villa Anand', 'open plots Anand', 'property on Vidyanagar Vadtal Road', 'flats in Manjalpur Vadodara']}
+  description="Madhav Builders, real estate developers in Anand, Gujarat. Luxury 3 & 4 BHK villas, duplexes, open plots & shops on Vidyanagar–Vadtal Road near Jol."
+  keywords={['builders in Anand', 'real estate developer Anand', '3 BHK villa Anand', 'open plots Anand', 'property on Vidyanagar Vadtal Road']}
   schema={[faqSchema(HOME_FAQ), itemListSchema(PROJECTS.map((p) => ({ name: p.name, path: `/projects/${p.slug}/` })))]}
 >
   <!-- HERO: the finished villas, stated as fact, with every project's real numbers -->
@@ -63,14 +61,14 @@ const why = [
         {villa.stats[0].value} villas handed over in Anand. Madhav Upvan is now booking.
       </h1>
       <p class="mt-6 max-w-2xl text-lg text-white/90">
-        Madhav Builders develops gated villas, duplexes, open plots and shops on Vidyanagar–Vadtal Road in Anand, and apartments in Manjalpur, Vadodara.
+        Madhav Builders develops gated villas, duplexes, open plots and shops on Vidyanagar–Vadtal Road in Anand.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a href={url('/projects/madhav-upvan/')} class="btn-gold">See Madhav Upvan</a>
         <a href={url('/contact/#enquiry')} class="btn-ghost"><Icon name="lucide:calendar-check" class="size-5" aria-hidden="true" /> Book a site visit</a>
       </div>
 
-      <ul class="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/25 pt-6 lg:grid-cols-4" aria-label="Our projects in numbers">
+      <ul class="mt-14 grid grid-cols-3 gap-x-4 border-t border-white/25 pt-6 sm:gap-x-6" aria-label="Our projects in numbers">
         {
           figures.map((f) => (
             <li>
@@ -112,13 +110,12 @@ const why = [
   <!-- PROJECTS: one full-width evening photograph per project -->
   <section aria-labelledby="projects-title">
     <div class="container-x flex flex-col items-start justify-between gap-6 pt-16 pb-12 sm:pt-20 md:flex-row md:items-end">
-      <SectionHeading id="projects-title" align="left" title="Four projects in two cities" intro="Three on Vidyanagar–Vadtal Road in Anand, and one apartment tower in Manjalpur, Vadodara." />
+      <SectionHeading id="projects-title" align="left" title="Our projects in Anand" intro="Villas, duplexes, open plots and shops, all on Vidyanagar–Vadtal Road." />
       <a href={url('/projects/')} class="btn-outline shrink-0">All projects</a>
     </div>
     <ProjectChapter project={upvan} />
     <ProjectChapter project={villa} image={{ src: entrance, alt: 'Entrance of the Madhav Villa gated community on Vidyanagar–Vadtal Road, Anand' }} />
     <ProjectChapter project={arcade} position="center 40%" />
-    <ProjectChapter project={mukti} position="center 35%" />
   </section>
 
   <!-- WHY CHOOSE -->
@@ -147,7 +144,7 @@ const why = [
     <div class="container-x">
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-7">
-          <SectionHeading id="locations-title" align="left" title="Three projects on one road" intro="Madhav Villa, Madhav Arcade and Madhav Upvan stand side by side at Jol, on the road between Vallabh Vidyanagar and Vadtal. Muktidham Apartments is in Manjalpur, Vadodara." />
+          <SectionHeading id="locations-title" align="left" title="Three projects on one road" intro="Madhav Villa, Madhav Arcade and Madhav Upvan stand side by side at Jol, on the road between Vallabh Vidyanagar and Vadtal." />
         </div>
         <p class="text-sm text-stone lg:col-span-5 lg:text-right">Vidyanagar–Vadtal Road, Anand. Diagram, not to scale.</p>
       </div>
@@ -184,23 +181,9 @@ const why = [
         </li>
       </ol>
 
-      <!-- Vadodara -->
-      <div class="mt-16 grid grid-cols-1 gap-6 border-t border-ink/15 pt-10 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-4">
-          <p class="eyebrow">Vadodara</p>
-          <h3 class="mt-1 text-2xl sm:text-3xl">Manjalpur</h3>
-          <p class="mt-1 text-sm text-stone">Near Tulsidham Char Rasta</p>
-        </div>
-        <a href={url(`/projects/${mukti.slug}/`)} class="group block rounded-lg border border-ink/15 bg-surface p-4 transition-colors hover:border-gold-300 lg:col-span-4">
-          <span class="block font-display text-xl text-ink group-hover:underline">{mukti.name}</span>
-          <span class="mt-1 block text-sm text-stone">{mukti.config}</span>
-          <span class="mt-2 block text-sm font-semibold text-gold-300">{mukti.status}</span>
-        </a>
-        <p class="flex flex-wrap gap-x-6 text-sm lg:col-span-4 lg:justify-end">
-          <a href={url('/property-in-anand/')} class="link inline-flex min-h-11 items-center">Property in Anand</a>
-          <a href={url('/property-in-vadodara/')} class="link inline-flex min-h-11 items-center">Property in Vadodara</a>
-        </p>
-      </div>
+      <p class="mt-12 border-t border-ink/15 pt-6 text-sm">
+        <a href={url('/property-in-anand/')} class="link inline-flex min-h-11 items-center">Property in Anand</a>
+      </p>
     </div>
   </section>
 
